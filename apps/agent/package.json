@@ -1,0 +1,22 @@
+{
+  "name": "@receipts/agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@receipts/engine": "1.0.0",
+    "@receipts/contracts": "1.0.0",
+    "@solana/web3.js": "^1.98.4",
+    "zod": "^3.25.0",
+    "tsx": "^4.20.0"
+  },
+  "scripts": {
+    "audit:rating": "tsx audit-cli.ts",
+    "replay:rating": "tsx rating-cli.ts",
+    "replay:tracking": "tsx tracking-cli.ts",
+    "preflight:live": "tsx --env-file-if-exists=.env preflight-cli.ts",
+    "preflight:market": "tsx --env-file-if-exists=.env preflight-cli.ts --market-only",
+    "verify": "tsx verify.ts",
+    "agent": "tsx --env-file-if-exists=.env main.ts"
+  }
+}

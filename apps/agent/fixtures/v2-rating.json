@@ -1,0 +1,304 @@
+{
+  "id": "545b0ac5b5204ed36b9cf04402c5c7ea8f352cc3f956408fdc95e65ca5ce6a55",
+  "scan": {
+    "at": 1800000000,
+    "feeds": [
+      {
+        "source": "/onchain/networks/solana/new_pools",
+        "issue": null
+      },
+      {
+        "source": "/onchain/pools/megafilter?networks=solana&pool_created_hour_max=72&sort=pool_created_at_desc",
+        "issue": null
+      },
+      {
+        "source": "/onchain/networks/solana/dexes/pumpswap/pools",
+        "issue": null
+      }
+    ],
+    "decisions": [
+      {
+        "input": {
+          "at": 1800000000,
+          "source": "/onchain/networks/solana/new_pools",
+          "pool": "22222222222222222222222222222222",
+          "mint": "11111111111111111111111111111111",
+          "created": 1799992800,
+          "reserve": 18000,
+          "volume": 7500,
+          "infoSource": "/onchain/networks/solana/tokens/11111111111111111111111111111111/info",
+          "gtScore": 34,
+          "infoIssue": null,
+          "pending": false,
+          "lastStart": null
+        },
+        "reason": null
+      }
+    ]
+  },
+  "record": {
+    "path": "fallback",
+    "model": null,
+    "calls": [],
+    "corrections": 0,
+    "reason": "no_api_key",
+    "rating": {
+      "p6h": 0.45723,
+      "p24h": 0.716771,
+      "grade": "CCC",
+      "summary": "reserve_in_usd = 18000 USD; scan.pool_age = 2 hours; transactions.h1.sells = 90 trades; transactions.h1.buys = 30 trades",
+      "claims": [
+        {
+          "evidenceId": "7e77cd797a1bf431b918465f87b64a6256685befc007fc34ec97338a0cc5e82d",
+          "field": "reserve_in_usd",
+          "value": 18000,
+          "unit": "USD"
+        },
+        {
+          "evidenceId": "f05d373db6a10ee5c518980ea7db3bbd15b3fe6efe2d338b25c226bb9a03a3a5",
+          "field": "scan.pool_age",
+          "value": 2,
+          "unit": "hours"
+        },
+        {
+          "evidenceId": "7e77cd797a1bf431b918465f87b64a6256685befc007fc34ec97338a0cc5e82d",
+          "field": "transactions.h1.sells",
+          "value": 90,
+          "unit": "trades"
+        },
+        {
+          "evidenceId": "7e77cd797a1bf431b918465f87b64a6256685befc007fc34ec97338a0cc5e82d",
+          "field": "transactions.h1.buys",
+          "value": 30,
+          "unit": "trades"
+        }
+      ]
+    },
+    "contributions": [
+      {
+        "feature": "concentration",
+        "citations": [
+          {
+            "field": "holders.distribution_percentage.top_10",
+            "unit": "%",
+            "value": 64,
+            "evidenceId": "0bdf0e9e261524210e99fda3c96395cf41ad5b7b9d332fbbed64b23835170695"
+          }
+        ],
+        "logOdds": 0.22400000000000003
+      },
+      {
+        "feature": "developer",
+        "citations": [
+          {
+            "field": "developer_holding_percentage",
+            "unit": "%",
+            "value": 12,
+            "evidenceId": "0bdf0e9e261524210e99fda3c96395cf41ad5b7b9d332fbbed64b23835170695"
+          }
+        ],
+        "logOdds": 0.33599999999999997
+      },
+      {
+        "feature": "mint authority",
+        "citations": [
+          {
+            "field": "mint_authority",
+            "unit": "flag",
+            "value": 0,
+            "evidenceId": "0bdf0e9e261524210e99fda3c96395cf41ad5b7b9d332fbbed64b23835170695"
+          }
+        ],
+        "logOdds": 0
+      },
+      {
+        "feature": "pool age",
+        "citations": [
+          {
+            "field": "scan.pool_age",
+            "unit": "hours",
+            "value": 2,
+            "evidenceId": "f05d373db6a10ee5c518980ea7db3bbd15b3fe6efe2d338b25c226bb9a03a3a5"
+          }
+        ],
+        "logOdds": 0.4125
+      },
+      {
+        "feature": "reserve",
+        "citations": [
+          {
+            "field": "reserve_in_usd",
+            "unit": "USD",
+            "value": 18000,
+            "evidenceId": "7e77cd797a1bf431b918465f87b64a6256685befc007fc34ec97338a0cc5e82d"
+          }
+        ],
+        "logOdds": 0.7
+      },
+      {
+        "feature": "GT Score",
+        "citations": [
+          {
+            "field": "gt_score",
+            "unit": "points",
+            "value": 34,
+            "evidenceId": "0bdf0e9e261524210e99fda3c96395cf41ad5b7b9d332fbbed64b23835170695"
+          }
+        ],
+        "logOdds": 0.256
+      },
+      {
+        "feature": "sell pressure",
+        "citations": [
+          {
+            "field": "transactions.h1.sells",
+            "unit": "trades",
+            "value": 90,
+            "evidenceId": "7e77cd797a1bf431b918465f87b64a6256685befc007fc34ec97338a0cc5e82d"
+          },
+          {
+            "field": "transactions.h1.buys",
+            "unit": "trades",
+            "value": 30,
+            "evidenceId": "7e77cd797a1bf431b918465f87b64a6256685befc007fc34ec97338a0cc5e82d"
+          }
+        ],
+        "logOdds": 0.35
+      }
+    ],
+    "scan": "2bc1a3f11f33b35ef800a8d6a17fe67f09b95e0601df24b0b316928a0e5025a3",
+    "mint": "11111111111111111111111111111111",
+    "pool": "22222222222222222222222222222222",
+    "cutoff": 1800000001,
+    "evidence": [
+      {
+        "tool": "eligibility",
+        "at": 1800000000,
+        "source": "/onchain/networks/solana/new_pools",
+        "issue": null,
+        "fields": [
+          {
+            "field": "scan.pool_age",
+            "unit": "hours",
+            "value": 2
+          },
+          {
+            "field": "scan.reserve_in_usd",
+            "unit": "USD",
+            "value": 18000
+          }
+        ],
+        "id": "f05d373db6a10ee5c518980ea7db3bbd15b3fe6efe2d338b25c226bb9a03a3a5"
+      },
+      {
+        "tool": "eligibility",
+        "at": 1800000000,
+        "source": "/onchain/networks/solana/tokens/11111111111111111111111111111111/info",
+        "issue": null,
+        "fields": [
+          {
+            "field": "scan.gt_score",
+            "unit": "points",
+            "value": 34
+          }
+        ],
+        "id": "faf0d8a46e0a006a661a622ca6335502ea49e5f1c6d4cf3bc1efbf69d08ac5e0"
+      },
+      {
+        "tool": "get_token_info",
+        "source": "/onchain/networks/solana/tokens/11111111111111111111111111111111/info",
+        "at": 1800000001,
+        "fields": [
+          {
+            "field": "holders.distribution_percentage.top_10",
+            "unit": "%",
+            "value": 64
+          },
+          {
+            "field": "developer_holding_percentage",
+            "unit": "%",
+            "value": 12
+          },
+          {
+            "field": "mint_authority",
+            "unit": "flag",
+            "value": 0
+          },
+          {
+            "field": "gt_score",
+            "unit": "points",
+            "value": 34
+          }
+        ],
+        "issue": null,
+        "id": "0bdf0e9e261524210e99fda3c96395cf41ad5b7b9d332fbbed64b23835170695"
+      },
+      {
+        "tool": "get_top_holders",
+        "source": "/onchain/networks/solana/tokens/11111111111111111111111111111111/top_holders?include_pnl_details=true",
+        "at": 1800000001,
+        "fields": [],
+        "issue": "provider_unavailable",
+        "id": "7215170286d87f61c3ff869f3cc91165d7284f6737f5b1c7f54e45e8e6dfb8c9"
+      },
+      {
+        "tool": "get_holders_chart",
+        "source": "/onchain/networks/solana/tokens/11111111111111111111111111111111/holders_chart?days=7",
+        "at": 1800000001,
+        "fields": [],
+        "issue": "provider_unavailable",
+        "id": "a3051b541febccaf9bd177bd65cb169475db6942c958600578a67a9720bc86b4"
+      },
+      {
+        "tool": "get_top_traders",
+        "source": "/onchain/networks/solana/tokens/11111111111111111111111111111111/top_traders?sort=realized_pnl_usd_desc",
+        "at": 1800000001,
+        "fields": [],
+        "issue": "provider_unavailable",
+        "id": "3b38e851d194e50cbdc2370f7dac7e77efe4fe062a73f8dabacc3f531e167ca8"
+      },
+      {
+        "tool": "get_pools",
+        "source": "/onchain/networks/solana/pools/22222222222222222222222222222222",
+        "at": 1800000001,
+        "fields": [
+          {
+            "field": "reserve_in_usd",
+            "unit": "USD",
+            "value": 18000
+          },
+          {
+            "field": "transactions.h1.sells",
+            "unit": "trades",
+            "value": 90
+          },
+          {
+            "field": "transactions.h1.buys",
+            "unit": "trades",
+            "value": 30
+          }
+        ],
+        "issue": null,
+        "id": "7e77cd797a1bf431b918465f87b64a6256685befc007fc34ec97338a0cc5e82d"
+      },
+      {
+        "tool": "get_pool_ohlcv",
+        "source": "/onchain/networks/solana/pools/22222222222222222222222222222222/ohlcv/minute?aggregate=5&currency=usd&token=base&limit=300&before_timestamp=1800000001",
+        "at": 1800000001,
+        "fields": [],
+        "issue": "provider_unavailable",
+        "id": "919ab8357345095a1c90fe698c41854f9c29f3f4f2cda3225b225f8c8ff379de"
+      },
+      {
+        "tool": "get_pool_trades",
+        "source": "/onchain/networks/solana/pools/22222222222222222222222222222222/trades",
+        "at": 1800000001,
+        "fields": [],
+        "issue": "provider_unavailable",
+        "id": "21a429a90de2fd8d91c9e8a0e8fff2344880131830063aa62f52f57bb9831b3a"
+      }
+    ],
+    "rubricVersion": "v2-collapse-analyst-1",
+    "fallbackVersion": "hand-set-logistic-1"
+  }
+}

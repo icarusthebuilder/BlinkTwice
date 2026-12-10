@@ -1,0 +1,92 @@
+[
+  {
+    "name": "gecko_missing",
+    "fields": {
+      "mint_authority": null,
+      "freeze_authority": null,
+      "gt_score": null,
+      "developer_holding_percentage": null,
+      "holders": null
+    },
+    "expected": {
+      "gt_mint_auth": -1.0,
+      "gt_freeze_auth": -1.0,
+      "gt_score": -1.0,
+      "dev_holding_pct": -1.0,
+      "top10_pct_gt": -1.0
+    }
+  },
+  {
+    "name": "no_report",
+    "fields": {
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "gt_score": 52.61291787972476,
+      "developer_holding_percentage": "10.64",
+      "holders": {
+        "count": 337,
+        "distribution_percentage": {
+          "top_10": "98.5766",
+          "11_20": "1.143",
+          "21_40": "0.2753",
+          "rest": "0.0051"
+        },
+        "last_updated": "2026-11-07T10:04:21Z"
+      }
+    },
+    "expected": {
+      "gt_mint_auth": 0.0,
+      "gt_freeze_auth": 0.0,
+      "gt_score": 52.61,
+      "dev_holding_pct": 10.64,
+      "top10_pct_gt": 98.58
+    }
+  },
+  {
+    "name": "with_report",
+    "fields": {
+      "mint_authority": null,
+      "freeze_authority": null,
+      "gt_score": 3.116883116883117,
+      "developer_holding_percentage": null,
+      "holders": {
+        "count": null,
+        "distribution_percentage": null,
+        "last_updated": null
+      }
+    },
+    "expected": {
+      "gt_mint_auth": -1.0,
+      "gt_freeze_auth": -1.0,
+      "gt_score": 3.12,
+      "dev_holding_pct": -1.0,
+      "top10_pct_gt": -1.0
+    }
+  },
+  {
+    "name": "with_report_holders",
+    "fields": {
+      "mint_authority": null,
+      "freeze_authority": null,
+      "gt_score": 8.441558441558442,
+      "developer_holding_percentage": null,
+      "holders": {
+        "count": 3,
+        "distribution_percentage": {
+          "top_10": "100.0",
+          "11_20": null,
+          "21_40": null,
+          "rest": "0.0"
+        },
+        "last_updated": "2026-11-07T10:00:08Z"
+      }
+    },
+    "expected": {
+      "gt_mint_auth": -1.0,
+      "gt_freeze_auth": -1.0,
+      "gt_score": 8.44,
+      "dev_holding_pct": -1.0,
+      "top10_pct_gt": 100.0
+    }
+  }
+]

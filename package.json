@@ -1,0 +1,51 @@
+{
+  "name": "receipts-solana",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "audit:rating": "tsx apps/agent/audit-cli.ts",
+    "walkthrough:v2": "tsx --test test/v2-lifecycle.test.ts",
+    "replay:rating": "tsx apps/agent/rating-cli.ts",
+    "replay:tracking": "tsx apps/agent/tracking-cli.ts",
+    "start": "node --env-file-if-exists=.env apps/web/start.mjs",
+    "build": "vue-tsc --noEmit && npm run typecheck -w @receipts/web && npm run build:nitro",
+    "test": "tsx --test test/*.test.ts",
+    "test:standalone": "node scripts/test-standalone.mjs",
+    "dev": "npm run dev -w @receipts/web -- --dotenv ../../.env",
+    "preflight:live": "tsx --env-file-if-exists=.env apps/agent/preflight-cli.ts",
+    "preflight:market": "tsx --env-file-if-exists=.env apps/agent/preflight-cli.ts --market-only",
+    "verify": "tsx apps/agent/verify.ts",
+    "test:browser": "tsx test/browser.ts",
+    "agent": "tsx --env-file-if-exists=.env apps/agent/main.ts",
+    "build:nitro": "npm run build -w @receipts/web",
+    "dev:nitro": "npm run dev -w @receipts/web",
+    "start:nitro": "node --env-file-if-exists=.env apps/web/start.mjs --alternate-port",
+    "package:agent": "node scripts/package-agent.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@receipts/contracts": "1.0.0",
+    "@receipts/engine": "1.0.0",
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.4",
+    "big.js": "^7.0.1",
+    "bs58": "^6.0.0",
+    "vue": "^3.5.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/big.js": "^7.0.0",
+    "@types/node": "^22.19.0",
+    "playwright-core": "^1.65.2",
+    "prettier": "^3.10.2",
+    "tsx": "^4.20.0",
+    "typescript": "~5.8.3",
+    "vue-tsc": "^3.0.0",
+    "h3": "^1.15.4"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ]
+}

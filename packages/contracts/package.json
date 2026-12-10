@@ -1,0 +1,15 @@
+{
+  "name": "@receipts/contracts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./agent-api": "./agent-api.ts",
+    "./claim-message": "./claim-message.ts",
+    "./market-api": "./market-api.ts",
+    "./rating-api": "./rating-api.ts",
+    "./rating-model": "./rating-model.ts",
+    "./receipts": "./receipts.ts",
+    "./scorecard": "./scorecard.ts"
+  }
+}

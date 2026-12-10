@@ -1,0 +1,203 @@
+{
+  "id": "ecf1719d9db31714df55462bf5b432969bca1b91a3ed6aeca94418990d665a26",
+  "receipt": {
+    "mint": "fixture-mint-2",
+    "pool": "fixture-pool-2",
+    "name": "Copper / SOL",
+    "sources": [
+      "synthetic replay"
+    ],
+    "liquidity": 85000,
+    "mode": "demo",
+    "issued": 1796170200,
+    "reference": [
+      1796169900,
+      1
+    ],
+    "facts": [
+      {
+        "source": "/fixture/pools/fixture-pool-2",
+        "field": "reserve_in_usd",
+        "label": "Pool liquidity",
+        "unit": "USD",
+        "value": 85000
+      },
+      {
+        "source": "/fixture/tokens/fixture-mint-2/info",
+        "field": "holders.distribution_percentage.top_10",
+        "label": "Top ten holders",
+        "unit": "%",
+        "value": 22
+      },
+      {
+        "source": "/fixture/tokens/fixture-mint-2/info",
+        "field": "developer_holding_percentage",
+        "label": "Developer holdings",
+        "unit": "%",
+        "value": 2
+      },
+      {
+        "source": "/fixture/pools/fixture-pool-2",
+        "field": "transactions.h1.buys",
+        "label": "Hourly buys",
+        "unit": "trades",
+        "value": 240
+      },
+      {
+        "source": "/fixture/pools/fixture-pool-2",
+        "field": "transactions.h1.sells",
+        "label": "Hourly sells",
+        "unit": "trades",
+        "value": 50
+      },
+      {
+        "source": "/fixture/tokens/fixture-mint-2/info",
+        "field": "mint_authority",
+        "label": "Mint authority active",
+        "unit": "flag",
+        "value": 0
+      },
+      {
+        "source": "/fixture/tokens/fixture-mint-2/info",
+        "field": "freeze_authority",
+        "label": "Freeze authority active",
+        "unit": "flag",
+        "value": 0
+      },
+      {
+        "source": "/fixture/tokens/fixture-mint-2/info",
+        "field": "gt_score",
+        "label": "GT Score",
+        "unit": "points",
+        "value": 40
+      },
+      {
+        "source": "/top_holders",
+        "field": "holders.0.unrealized_pnl_usd",
+        "label": "Largest holder unrealized PnL",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "source": "/top_traders",
+        "field": "traders.0.realized_pnl_usd",
+        "label": "Leading trader realized PnL",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "source": "/fixture/tokens/fixture-mint-2/info",
+        "field": "holders.count",
+        "label": "Current holders",
+        "unit": "wallets",
+        "value": null
+      },
+      {
+        "source": "/holders_chart",
+        "field": "token_holders_list.0.1",
+        "label": "First holder count in chart",
+        "unit": "wallets",
+        "value": null
+      }
+    ],
+    "evidence": [
+      {
+        "path": "/fixture/pools/fixture-pool-2",
+        "at": 1796170200,
+        "available": true,
+        "fields": {
+          "reserve_in_usd": 85000,
+          "transactions": {
+            "h1": {
+              "buys": 240,
+              "sells": 50
+            }
+          }
+        }
+      },
+      {
+        "path": "/fixture/tokens/fixture-mint-2/info",
+        "at": 1796170200,
+        "available": true,
+        "fields": {
+          "gt_score": 40,
+          "holders": {
+            "distribution_percentage": {
+              "top_10": 22
+            }
+          },
+          "developer_holding_percentage": 2,
+          "mint_authority": false,
+          "freeze_authority": false
+        }
+      }
+    ],
+    "evidenceHash": "188c00dc47fe3a7e32c4c07f4c1a2ec9fdfb24cc9410c4c247930bad18bd79bd",
+    "rules": {
+      "version": "1.0",
+      "candleSeconds": 300,
+      "consecutiveCloses": 2,
+      "remainingFraction": 0.3,
+      "gtThreshold": 50,
+      "agentThreshold": 0.5,
+      "claimSeconds": 600,
+      "payoutHorizon": 24,
+      "reserveMicros": 1000000,
+      "settlementAsset": "Solana devnet USDC (6 decimals)",
+      "event": "Two consecutive completed five-minute USD closes in the pinned base-token pool at or below 30% of reference.",
+      "coverage": "An observed pair settles positive. A gap capable of concealing a pair settles unresolved.",
+      "reference": "Last completed five-minute close at mainnet commitment block time.",
+      "payout": "One signed claim per wallet during the first 600 seconds. Divide reserve only on a matched 24h baseline loss.",
+      "gradeBands": [
+        0.1,
+        0.2,
+        0.3,
+        0.45,
+        0.6,
+        0.8
+      ],
+      "grades": [
+        "AAA",
+        "AA",
+        "A",
+        "BBB",
+        "BB",
+        "B",
+        "D"
+      ],
+      "forecast": "Mean observed risk factors x 0.84 + 0.08 for 24h. Multiply by 0.62 for 6h.",
+      "factors": [
+        "1 - min(liquidity USD / 100000, 1)",
+        "top ten share / 100",
+        "min(developer share / 20, 1)",
+        "sell fraction",
+        "mint authority active",
+        "freeze authority active"
+      ],
+      "shadowVersion": "1.1-shadow",
+      "shadowFormula": "Equal blend of v1 and neutral 0.5 for each horizon",
+      "remainder": "Integer micro-USDC shares. Remaining dust stays in treasury."
+    },
+    "methodHash": "62113c0888d22b3cf22f983538e5629e4f82a6634b9b65c762a23f72637edea6",
+    "estimates": {
+      "6": 0.105,
+      "24": 0.17
+    },
+    "grade": "AA",
+    "gt": 40,
+    "reserve": 1000000,
+    "shadow": {
+      "6": 0.3025,
+      "24": 0.335
+    },
+    "explanation": [
+      "Top ten holders",
+      "Freeze authority active"
+    ]
+  },
+  "start": 1796170200,
+  "signature": null,
+  "results": [],
+  "claims": 1,
+  "payments": []
+}

@@ -1,0 +1,19 @@
+{
+  "name": "receipts-standalone-agent",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/agent",
+    "packages/contracts",
+    "packages/engine"
+  ],
+  "scripts": {
+    "audit:rating": "tsx apps/agent/audit-cli.ts",
+    "replay:rating": "tsx apps/agent/rating-cli.ts",
+    "replay:tracking": "tsx apps/agent/tracking-cli.ts",
+    "preflight:live": "tsx --env-file-if-exists=.env apps/agent/preflight-cli.ts",
+    "preflight:market": "tsx --env-file-if-exists=.env apps/agent/preflight-cli.ts --market-only",
+    "verify": "tsx apps/agent/verify.ts",
+    "agent": "tsx --env-file-if-exists=.env apps/agent/main.ts"
+  }
+}
