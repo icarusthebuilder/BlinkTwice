@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import type { Page } from 'playwright-core'
+import { evidenceCopy } from '../apps/web/app/features/ratings/evidence-copy'
 import { date } from '../apps/web/app/theme/format'
 import type { RatingList } from '@receipts/contracts/rating-api'
 import type { RatingDetail } from '../apps/web/app/api/ratings'
@@ -19,7 +20,7 @@ export async function auditRatings(page: Page, origin: string): Promise<void> {
     page.off('request', recordRequest)
     assert.deepEqual([...new Set(requests)].sort(), [origin + '/api/feed', origin + '/api/ratings'])
     assert.equal(await settled.getByRole('link', { name: 'View mainnet commitment' }).count(), 0)
-    await settled.getByText('Full mint address', { exact: true }).click()
+    await settled.getByText('Token address', { exact: true }).click()
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     const reason = settled.getByRole('listitem').getByRole('link').last()
     const reasonText = await reason.innerText()
@@ -67,7 +68,7 @@ export async function auditRatings(page: Page, origin: string): Promise<void> {
       assert.ok(source)
       await page
         .getByRole('listitem')
-        .filter({ hasText: claim.field + ' = ' })
+        .filter({ hasText: evidenceCopy(claim) })
         .getByText(source.source, { exact: true })
         .waitFor()
     }
@@ -133,7 +134,7 @@ export async function auditRatings(page: Page, origin: string): Promise<void> {
     }),
   )
   await page.goto(origin)
-  await page.getByText('24h risk grade', { exact: true }).waitFor()
+  await page.getByText('24-hour risk grade', { exact: true }).waitFor()
   await page.getByText(/Live forecasts/).waitFor()
   assert.equal(
     await page.getByRole('link', { name: 'View mainnet commitment' }).getAttribute('href'),

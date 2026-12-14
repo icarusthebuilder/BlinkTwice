@@ -8,7 +8,7 @@ const { history, error, refresh, runFinished } = useRunHistory()
 const { rows, connection } = useActivityFeed(runFinished)
 </script>
 <template>
-  <h1>Agent activity</h1>
+  <h1 class="optical-title">Agent activity</h1>
   <ModeIndicator v-if="history" :mode="history.mode" />
   <section aria-labelledby="scan-history">
     <h2 id="scan-history">Scan history</h2>

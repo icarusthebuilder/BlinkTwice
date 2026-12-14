@@ -30,7 +30,7 @@ const { open, busy, confirmation, error: claimError, claim } = useRatingClaim(de
   <DataState v-if="error" kind="error" :message="error" retry @retry="refresh" />
   <DataState v-else-if="!detail" kind="loading" message="Loading rating…" />
   <section v-else class="sheet rating-detail">
-    <h1>Collapse forecast</h1>
+    <h1 class="optical-title">Collapse forecast</h1>
     <ModeIndicator :mode="detail.mode" />
     <p>
       Method {{ detail.receipt.version }} | Mint <code>{{ detail.receipt.mint }}</code>

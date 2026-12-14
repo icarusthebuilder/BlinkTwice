@@ -9,6 +9,7 @@ import type {
 } from './rating-model'
 import type { Horizon, Mode } from './receipts'
 export interface RatingSummary {
+  token?: { name?: string; symbol?: string; imageUrl?: string }
   id: string
   start: number | null
   signature: string | null

@@ -1,11 +1,12 @@
+@import './brand.css';
 :root {
-  --ink: #172f42;
-  --muted: #4e6477;
-  --line: #d2dde4;
-  --paper: #fff;
-  --canvas: #f0f5f7;
-  --accent: #155b68;
-  font-family: 'Atkinson Hyperlegible Next', Arial, sans-serif;
+  --ink: #f3f5ee;
+  --muted: #b9bdb4;
+  --line: #373a33;
+  --paper: #f3f5ee;
+  --canvas: #090a09;
+  --accent: #c9f45a;
+  font-family: var(--brand-font);
   color: var(--ink);
   background: var(--canvas);
   font-synthesis: none;
@@ -21,36 +22,44 @@ a {
   text-underline-offset: 0.2em;
 }
 .layout-wrapper {
-  display: grid;
   min-height: 100vh;
-  grid-template-columns: 13rem minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
 }
 .layout-topbar {
-  grid-column: 1/-1;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem clamp(1rem, 3vw, 2.6rem);
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
+  gap: clamp(1rem, 3vw, 3rem);
+  padding: 1rem max(4vw, calc((100vw - 80rem) / 2));
+  background: #181a16;
+  border-bottom: 1px solid #33362e;
 }
 .brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 1.6rem;
-  font-weight: 800;
-  letter-spacing: -0.055em;
+  gap: 0.7rem;
+  font-size: 1.65rem;
+  font-weight: 650;
+  letter-spacing: -0.065em;
   text-decoration: none;
   color: var(--ink);
 }
-.brand i {
-  font-size: 1.4rem;
-  background: var(--ink);
-  color: white;
-  padding: 0.55rem;
-  border-radius: 0.45rem;
+.lens-mark {
+  position: relative;
+  width: 1.9rem;
+  height: 1.55rem;
+}
+.lens-mark::before,
+.lens-mark::after {
+  content: '';
+  position: absolute;
+  height: 1.23rem;
+  width: 0.72rem;
+  border: 3px solid #c9f45a;
+  border-radius: 50%;
+  transform: rotate(37deg);
+}
+.lens-mark::after {
+  left: 0.72rem;
 }
 .mode {
   margin-left: auto;
@@ -62,31 +71,31 @@ a {
   font-size: 0.55rem;
   vertical-align: middle;
 }
-.layout-sidebar {
-  padding: 2rem 0.85rem;
-  background: var(--paper);
-  border-right: 1px solid var(--line);
-}
 nav {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.2rem;
+}
+.desktop-nav nav {
+  display: flex;
+  flex-wrap: wrap;
 }
 nav a {
-  padding: 0.85rem 1rem;
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.45rem;
+  padding: 0.62rem 0.88rem;
+  border-radius: 2rem;
+  color: #c6cabe;
   text-decoration: none;
-  border-radius: 0.45rem;
-  color: var(--muted);
+  font-weight: 550;
 }
-nav a:hover,
-nav a.selected {
-  background: #dbedf0;
-  color: #144c58;
+nav a:hover {
+  background: #30332b;
+  color: white;
 }
 nav a.selected {
-  font-weight: 700;
+  background: #c9f45a;
+  color: #161b0a;
 }
 .layout-main-container {
   min-width: 0;
@@ -97,11 +106,11 @@ nav a.selected {
 .layout-main,
 footer {
   width: 100%;
-  max-width: 72rem;
+  max-width: 80rem;
   margin-inline: auto;
 }
 h1 {
-  font-family: 'Archivo Narrow', Arial, sans-serif;
+  font-family: 'Urbanist', Arial, sans-serif;
   font-size: clamp(2.3rem, 5vw, 4.25rem);
   line-height: 1.04;
   letter-spacing: -0.055em;
@@ -122,10 +131,15 @@ li {
 .ledger-panel,
 .sheet,
 article {
+  --ink: #192015;
+  --muted: #525c4c;
+  --accent: #374f15;
+  --line: #cfd4c9;
+  color: var(--ink);
   min-width: 0;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 0.65rem;
+  border-radius: 1.2rem;
 }
 .ledger-panel {
   overflow: hidden;
@@ -200,7 +214,8 @@ pre {
   max-height: 22rem;
   overflow: auto;
   padding: 1rem;
-  background: var(--canvas);
+  background: #e6e9df;
+  color: #192015;
 }
 figure {
   margin: 1rem 0;
@@ -211,17 +226,17 @@ footer {
   font-size: 0.9rem;
 }
 :focus-visible {
-  outline: 3px solid #9a4f16;
+  outline: 3px solid #9b58c9;
   outline-offset: 2px;
 }
 .layout-topbar .menu-toggle {
   display: none;
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .layout-wrapper {
     grid-template-columns: minmax(0, 1fr);
   }
-  .layout-sidebar {
+  .desktop-nav {
     display: none;
   }
   .layout-topbar .menu-toggle {
@@ -313,6 +328,9 @@ footer {
   background: var(--line);
 }
 .activity-list li {
+  --muted: #525c4c;
+  --accent: #374f15;
+  color: #192015;
   background: var(--paper);
   padding: 0.8rem 1rem;
   overflow-wrap: anywhere;

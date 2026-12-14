@@ -71,7 +71,7 @@ async function submit(): Promise<void> {
 
   <template v-if="entry"
     ><div class="sheet">
-      <div class="title">
+      <div class="title optical-title">
         <div>
           <small>Forecast receipt</small>
           <h1>{{ entry.receipt.name }}</h1>

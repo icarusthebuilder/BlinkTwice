@@ -31,6 +31,7 @@ export function prepareTrackingSchema(db: DatabaseSync): void {
       CREATE TABLE IF NOT EXISTS tracking_candle_sync(
         id TEXT NOT NULL REFERENCES tracking_windows(id),horizon INTEGER NOT NULL,
         attempted INTEGER NOT NULL,complete INTEGER NOT NULL, PRIMARY KEY(id,horizon));
+      CREATE TABLE IF NOT EXISTS token_metadata(mint TEXT PRIMARY KEY,name TEXT,symbol TEXT,image_url TEXT);
       CREATE TABLE IF NOT EXISTS issued_ratings(
         id TEXT PRIMARY KEY,rating TEXT UNIQUE NOT NULL REFERENCES analyst_ratings(id),
         body TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'pending',start INTEGER,signature TEXT,reason TEXT);

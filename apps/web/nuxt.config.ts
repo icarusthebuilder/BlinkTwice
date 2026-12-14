@@ -4,8 +4,8 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   ssr: false,
   router: { options: { hashMode: true } },
-  css: ['primeicons/primeicons.css', '~/theme/dashboard.css'],
-  app: { head: { title: 'Receipts ? Forecast ledger', htmlAttrs: { lang: 'en' } } },
+  css: ['primeicons/primeicons.css', '~/theme/dashboard.css', '~/theme/optics.css'],
+  app: { head: { title: 'BlinkTwice | Token risk ratings', htmlAttrs: { lang: 'en' } } },
   devtools: { enabled: false },
   typescript: {
     tsConfig: { compilerOptions: { noUncheckedIndexedAccess: false } },

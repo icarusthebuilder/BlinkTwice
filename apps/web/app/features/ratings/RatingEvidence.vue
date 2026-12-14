@@ -3,6 +3,7 @@ import { computed, ref, watchPostEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { matchCitation } from './matchCitation'
 import type { RatingDetail } from '../../api/ratings'
+import { evidenceCopy } from './evidence-copy'
 import { date } from '../../theme/format'
 
 const props = defineProps<{ analyst: RatingDetail['analyst'] }>()
@@ -45,7 +46,7 @@ watchPostEffect(() => {
               : 'had a neutral effect'
         }}</strong
       >
-      <p>{{ claim.field }} = {{ claim.value }} {{ claim.unit }}</p>
+      <p>{{ evidenceCopy(claim) }}</p>
       <template v-if="source"
         ><small>Observed {{ claim.value }} {{ claim.unit }} · {{ date(source.at) }}</small
         ><code>{{ source.source }}</code></template

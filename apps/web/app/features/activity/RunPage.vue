@@ -26,7 +26,7 @@ void refresh()
   <DataState v-if="error" kind="error" :message="error" :retry="!missing" @retry="refresh" />
   <DataState v-else-if="!detail" kind="loading" message="Loading scan…" />
   <section v-else class="sheet activity-detail">
-    <h1>Scan #{{ detail.run.id }}</h1>
+    <h1 class="optical-title">Scan #{{ detail.run.id }}</h1>
     <ModeIndicator :mode="detail.mode" />
     <p>{{ date(detail.run.startedAt) }} · {{ detail.run.status }}</p>
     <p v-if="detail.run.error">{{ detail.run.error }}</p>

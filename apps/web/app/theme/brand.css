@@ -1,0 +1,19 @@
+:root {
+  --brand-ink: #191c1b;
+  --brand-muted: #525956;
+  --brand-accent: #087553;
+  --brand-border: #dedfdc;
+  --brand-canvas: #f3f4f2;
+  --brand-mint: #a9dfc7;
+  --brand-yellow: #ffdc50;
+  --brand-surface: #fff;
+  --brand-card-radius: 16px;
+  --brand-cover-radius: 22px;
+  --brand-gap: 12px;
+  --brand-font: 'Urbanist', Arial, sans-serif;
+  --brand-focus: #087553;
+}
+.ratings-home :focus-visible {
+  outline: 2px solid var(--brand-focus);
+  outline-offset: 2px;
+}

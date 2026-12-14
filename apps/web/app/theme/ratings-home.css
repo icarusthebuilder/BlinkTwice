@@ -1,0 +1,190 @@
+.ratings-home {
+  --ink: var(--brand-ink);
+  --muted: var(--brand-muted);
+  --accent: var(--brand-accent);
+  --line: var(--brand-border);
+  --paper: var(--brand-surface);
+  background: var(--brand-canvas);
+  color: var(--ink);
+}
+.ratings-home .layout-topbar {
+  gap: clamp(1rem, 3vw, 3rem);
+  padding-block: 1rem;
+  background: var(--brand-surface);
+  border-color: var(--line);
+}
+.ratings-home .lens-mark::before,
+.ratings-home .lens-mark::after {
+  border-color: currentColor;
+}
+.ratings-home .desktop-nav {
+  margin-left: auto;
+}
+.ratings-home nav a {
+  color: #484d49;
+}
+.ratings-home nav a:hover {
+  background: #ebefeb;
+}
+.ratings-home nav .selected {
+  background: var(--brand-ink);
+  color: white;
+}
+.ratings-home .menu-toggle {
+  color: var(--ink);
+}
+.ratings-home .layout-main-container {
+  padding-top: clamp(1rem, 2.4vw, 2.4rem);
+}
+.forecast-cover {
+  display: grid;
+  grid-template-columns: 1.13fr 1fr;
+  gap: var(--brand-gap);
+}
+.forecast-intro,
+.record-cover {
+  border-radius: var(--brand-cover-radius);
+  overflow: hidden;
+}
+.forecast-intro {
+  padding: clamp(1.5rem, 3.4vw, 3.6rem);
+  background:
+    radial-gradient(ellipse at 8% 4%, #ffbd93, transparent 57%),
+    radial-gradient(ellipse at 85% 70%, #f6e8e9, transparent 65%), #f8dccb;
+}
+.cover-byline {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 650;
+}
+.cover-byline i,
+.record-icon {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.cover-byline i {
+  width: 1.75rem;
+  height: 1.75rem;
+  background: var(--brand-ink);
+  color: white;
+}
+.forecast-intro h1 {
+  font-size: clamp(4rem, 6.8vw, 6.6rem);
+  font-weight: 540;
+  line-height: 0.89;
+  letter-spacing: -0.075em;
+  margin: clamp(1.8rem, 3vw, 3rem) 0 1rem;
+}
+.forecast-intro p {
+  max-width: 39ch;
+  margin: 0 0 1.4rem;
+  line-height: 1.45;
+}
+.browse-forecasts {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.3rem;
+  border: 0;
+  border-radius: 2rem;
+  padding: 0.8rem 1.1rem;
+  background: var(--brand-ink);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.browse-forecasts:hover {
+  background: #343a36;
+}
+.record-cover {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  background: #492213;
+  color: white;
+  text-decoration: none;
+}
+.record-cover picture,
+.record-cover img,
+.record-cover::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.record-cover img {
+  object-fit: cover;
+  object-position: 65% center;
+  filter: sepia(0.83) saturate(2.5) hue-rotate(332deg);
+}
+.record-cover::after {
+  content: '';
+  background: linear-gradient(0deg, #341006dd, transparent 58%);
+}
+.record-icon {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.4rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  background: var(--brand-surface);
+  color: #272522;
+  transition: transform 0.18s ease;
+}
+.record-cover:hover .record-icon {
+  transform: translate(2px, -2px);
+}
+.record-caption span {
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+.record-caption h2 {
+  margin: 0.3rem 0 0;
+  font-size: clamp(2.4rem, 4.4vw, 4.5rem);
+  line-height: 1;
+}
+.ratings-overview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--brand-gap);
+  margin: var(--brand-gap) 0 0;
+}
+.ratings-home .feed-status {
+  background: white;
+  border-color: var(--line);
+}
+.ratings-home .feed-heading h2 {
+  scroll-margin-block: 1rem;
+}
+.ratings-home .rating-row {
+  --ink: var(--brand-ink);
+  --accent: #13674f;
+  --line: var(--brand-border);
+}
+.ratings-home .rating-reasons a {
+  background: #edf3ef;
+}
+@media (max-width: 700px) {
+  .forecast-cover {
+    grid-template-columns: 1fr;
+  }
+  .record-cover {
+    min-height: 10rem;
+  }
+  .ratings-overview {
+    gap: 6px;
+  }
+  .ratings-home .feed-heading {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .record-icon {
+    transition: none;
+  }
+}

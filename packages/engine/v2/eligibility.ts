@@ -1,3 +1,4 @@
+import { storeTokenMetadata } from './token-metadata'
 import type { DatabaseSync } from 'node:sqlite'
 import { digest, fieldAt, numberOf } from '../receipt-values'
 import { describeIssue, type CoinGecko } from '../market'
@@ -108,9 +109,10 @@ function discoveryInput(
 }
 
 type Baseline = Pick<ScanInput, 'gtScore' | 'infoIssue'>
-async function fetchBaseline(market: Pick<CoinGecko, 'get'>, source: string): Promise<Baseline> {
+async function fetchBaseline(db: DatabaseSync, market: Pick<CoinGecko, 'get'>, input: ScanInput): Promise<Baseline> {
   try {
-    const info = await market.get(source)
+    const info = await market.get(input.infoSource)
+    storeTokenMetadata(db, input.mint, info)
     return { gtScore: numberOf(fieldAt(info, 'attributes.gt_score')), infoIssue: null }
   } catch (error) {
     return { gtScore: null, infoIssue: describeIssue(error) }
@@ -138,7 +140,7 @@ export async function scanEligibility(
         }
         if (!poolReason(input)) {
           const baseline =
-            infoCache.get(input.mint) ?? (await fetchBaseline(market, input.infoSource))
+            infoCache.get(input.mint) ?? (await fetchBaseline(ledger.db, market, input))
           infoCache.set(input.mint, baseline)
           Object.assign(input, baseline)
         }

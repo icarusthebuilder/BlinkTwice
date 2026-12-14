@@ -4,16 +4,16 @@ import { apiUrl } from './http'
 
 type FeedEvent = keyof FeedPayloads
 type Listeners = { [K in FeedEvent]?: (payload: FeedData<K>, cursor: number) => void }
-type Connection = 'Connecting' | 'Connected' | 'Reconnecting' | 'Disconnected'
+export type FeedConnection = 'Connecting' | 'Connected' | 'Reconnecting' | 'Disconnected'
 
 export function useAgentFeed(
   listeners: Listeners,
   opened?: () => void,
 ): {
-  connection: Ref<Connection>
+  connection: Ref<FeedConnection>
   reconnect: () => void
 } {
-  const connection = ref<Connection>('Connecting')
+  const connection = ref<FeedConnection>('Connecting')
   let stream: EventSource | undefined
 
   function subscribe<K extends FeedEvent>(source: EventSource, name: K): void {
