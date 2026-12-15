@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync, mkdirSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import { auditRatings } from './ratings-browser'
 import { auditRatingsFeed } from './ratings-feed-browser'
@@ -50,9 +50,7 @@ try {
   }
   await page.goto(origin + '/#/ledger')
   await page.getByText('Synthetic replay · simulated transactions').waitFor()
-  mkdirSync('docs/images', { recursive: true })
   await page.getByRole('link', { name: 'Orchid / SOL' }).waitFor()
-  await page.screenshot({ path: 'docs/images/ledger.png' })
   const search = page.getByRole('searchbox')
   await search.fill('Orchid')
   await page.waitForURL('**/ledger?q=Orchid')
@@ -66,7 +64,6 @@ try {
   await page.getByText(/Decisive closes at or below 0.3 USD/).waitFor()
   await page.getByText(/0 confirmed devnet transfers/).waitFor()
   await page.getByText('simulated transfer', { exact: true }).waitFor()
-  await page.screenshot({ path: 'docs/images/receipt.png', fullPage: true })
   const orchidId = page.url().split('/').pop()!
   await page.goBack()
   await search.waitFor()

@@ -1,4 +1,4 @@
-# Receipts standalone agent
+# BlinkTwice standalone agent
 
 Use Node.js 22.22 or later. From this directory run:
 
