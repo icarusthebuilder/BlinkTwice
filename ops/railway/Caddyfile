@@ -1,0 +1,19 @@
+{
+	admin off
+}
+
+:{$PORT:8080} {
+	handle /healthz {
+		respond "ok"
+	}
+	handle /api/* {
+		reverse_proxy {$VPS_API_ORIGIN} {
+			header_up Host {upstream_hostport}
+			flush_interval -1
+		}
+	}
+	handle {
+		root * /srv
+		file_server
+	}
+}

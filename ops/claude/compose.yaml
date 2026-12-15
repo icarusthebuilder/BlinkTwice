@@ -1,0 +1,17 @@
+services:
+  analyst:
+    build: .
+    container_name: blinktwice-claude
+    init: true
+    restart: unless-stopped
+    user: node
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,mode=1777
+    volumes:
+      - claude-home:/home/node
+volumes:
+  claude-home:

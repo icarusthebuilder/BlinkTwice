@@ -50,6 +50,7 @@
     "./scorecard": "./scorecard.ts",
     "./settlement": "./settlement.ts",
     "./transaction-journal": "./transaction-journal.ts",
+    "./v2/claude-code-analyst": "./v2/claude-code-analyst.ts",
     "./v2/codex-analyst": "./v2/codex-analyst.ts",
     "./v2/collector": "./v2/collector.ts",
     "./v2/daily-review": "./v2/daily-review.ts",

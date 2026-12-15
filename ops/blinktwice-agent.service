@@ -1,0 +1,15 @@
+[Unit]
+Description=BlinkTwice live rating worker
+After=network-online.target docker.service
+Requires=docker.service
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/blinktwice/agent
+EnvironmentFile=/home/ubuntu/blinktwice/agent.env
+ExecStart=/usr/bin/flock -n /home/ubuntu/blinktwice/data/worker.lock /usr/bin/node --import tsx apps/agent/main.ts
+Restart=on-failure
+RestartSec=30
+KillMode=control-group
+TimeoutStopSec=180
+[Install]
+WantedBy=multi-user.target

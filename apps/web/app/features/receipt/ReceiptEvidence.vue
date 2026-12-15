@@ -5,7 +5,11 @@ import { receiptObservations } from './receipt-observations'
 const props = defineProps<{ entry: Entry }>()
 const receipt = computed(() => props.entry.receipt)
 function savedValue(fact?: Fact): string {
-  return fact?.value == null ? 'Unavailable' : [fact.value, fact.unit].join(' ')
+  if (fact?.value == null) return 'Unavailable'
+  if (fact.unit === 'flag')
+    return fact.value === 1 ? 'Active' : fact.value === 0 ? 'Inactive' : 'Unavailable'
+  if (fact.unit === '%') return fact.value + '%'
+  return [fact.value, fact.unit].filter(Boolean).join(' ')
 }
 const observations = computed(() => receiptObservations(receipt.value))
 </script>
@@ -18,16 +22,34 @@ const observations = computed(() => receiptObservations(receipt.value))
   <h3>Selected forecast observations</h3>
   <details v-for="observation in observations" :key="observation.key">
     <summary>{{ observation.summary }}</summary>
-    <p v-if="observation.factorId">
-      Model factor <code>{{ observation.factorId }}</code> · Normalized value
-      {{ observation.modelValue ?? 'Unavailable' }}
+    <p
+      v-if="observation.factorId === 'holder_concentration' && observation.inputs[0]?.value != null"
+    >
+      The ten largest holders held {{ observation.inputs[0].value }}% of the token supply when this
+      forecast was made.
     </p>
-    <ul>
-      <li v-for="input in observation.inputs" :key="input.source + input.field">
-        {{ input.label }} · {{ savedValue(input) }}<br />
-        <code>{{ input.source }}</code> · <code>{{ input.field }}</code>
-      </li>
-    </ul>
+    <p
+      v-else-if="
+        observation.factorId === 'freeze_authority' &&
+        (observation.inputs[0]?.value === 0 || observation.inputs[0]?.value === 1)
+      "
+    >
+      Freeze authority was {{ observation.inputs[0].value === 1 ? 'active' : 'inactive' }} when this
+      forecast was made.
+    </p>
+    <details>
+      <summary>Technical details</summary>
+      <p v-if="observation.factorId">
+        Model factor <code>{{ observation.factorId }}</code> · Normalized value
+        {{ observation.modelValue ?? 'Unavailable' }}
+      </p>
+      <ul>
+        <li v-for="input in observation.inputs" :key="input.source + input.field">
+          {{ input.label }} · {{ savedValue(input) }}<br />
+          <code>{{ input.source }}</code> · <code>{{ input.field }}</code>
+        </li>
+      </ul>
+    </details>
   </details>
   <details>
     <summary>All observed and missing inputs</summary>

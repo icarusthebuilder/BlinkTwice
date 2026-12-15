@@ -11,6 +11,7 @@ import { formatLoss } from '../apps/web/app/features/track-record/format-loss'
 export async function auditOrchid(page: Page): Promise<void> {
   assert.equal(await page.getByText('24h · collapse').count(), 0)
   await page.getByText('Share held by the top ten holders · 22%', { exact: true }).click()
+  await page.getByText('Technical details', { exact: true }).filter({ visible: true }).first().click()
   await page.getByText('holders.distribution_percentage.top_10', { exact: true }).waitFor()
   await page
     .locator('details[open]')

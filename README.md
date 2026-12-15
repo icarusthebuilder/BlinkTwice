@@ -2,15 +2,15 @@
 
 **An autonomous AI analyst that rates new Solana tokens' collapse risk, commits every rating onchain before the outcome, scores itself against CoinGecko's GT Score, and pays out when it's wrong.**
 
-- **Live app:** https://blinktwice.43-156-127-79.sslip.io (currently demo mode with live CoinGecko pool discovery)
-- **Demo video (≤ 3 min):** _TODO: add the link before submission_
+- **Live app:** https://blinktwice.43-156-127-79.sslip.io (live ratings and Solana mainnet commitments)
+- **Demo video (â‰¤ 3 min):** _TODO: add the link before submission_
 - **Track:** Long Tail: AI Agents with CoinGecko Data
 
 Long-tail token risk scores and AI "calls" can't be checked: scores change silently and misses get deleted. BlinkTwice makes every forecast accountable:
 
 1. **Scan.** Every 10 minutes it discovers young Solana pools with CoinGecko onchain data and logs why candidates are skipped.
 2. **Gather evidence.** It reads seven CoinGecko sources per token (info, top holders, holder trend, top traders, pool, OHLCV, trades) and freezes them with endpoint and collection time.
-3. **Rate.** The AI analyst (Codex CLI or Claude) outputs the probability of collapse within **6h** and **24h** and a credit-style grade (**AAA–D**). Every number it cites must match an evidence id.
+3. **Rate.** The AI analyst (Codex CLI or Claude) outputs the probability of collapse within **6h** and **24h** and a credit-style grade (**AAAâ€“D**). Every number it cites must match an evidence id.
 4. **Commit.** Before the outcome is known, the rating hash is committed to **Solana mainnet** with the Memo program.
 5. **Resolve and score.** After each horizon it resolves the outcome from CoinGecko OHLCV and reserve data and scores itself (Brier) against CoinGecko's **GT Score**.
 6. **Pay.** When it does worse than GT Score, it pays **devnet USDC** from its own treasury to the wallets that claimed the rating.
@@ -58,7 +58,7 @@ From **Track record**, open **Daily reviews**, choose the demo UTC day, and sele
 
 Open **Agent activity** to inspect either demo scan. Under **Candidate decisions**, follow **Open receipt** and compare the mint and pool. Return to **Recent activity** and open **Rating resolved** or **Payout sent** to inspect the corresponding horizon and simulated payment.
 
-`GET /api/ratings/track-record?horizon=24h` summarizes finalized v2 ratings in the current ledger. Choose `6h` or `24h` (default). Both mean Brier losses use the same scored outcomes. Skill equals one minus the agent mean divided by the GT-derived mean. Undefined statistics return null. Calibration groups forecasts by the selected horizon’s probability, while risk grades always describe 24h risk. Daily means use the UTC commitment date. Paid totals sum signed transfers in integer micro-USDC.
+`GET /api/ratings/track-record?horizon=24h` summarizes finalized v2 ratings in the current ledger. Choose `6h` or `24h` (default). Both mean Brier losses use the same scored outcomes. Skill equals one minus the agent mean divided by the GT-derived mean. Undefined statistics return null. Calibration groups forecasts by the selected horizonâ€™s probability, while risk grades always describe 24h risk. Daily means use the UTC commitment date. Paid totals sum signed transfers in integer micro-USDC.
 
 For frontend integration and the full v2 API, see [docs/reference.md](docs/reference.md#sprint-12-backend-walkthrough).
 
@@ -80,11 +80,11 @@ CoinGecko onchain data drives every step: discovery, evidence, the GT Score benc
 | Evidence + resolution | `GET /onchain/networks/solana/pools/{pool}/ohlcv/minute?aggregate=5&currency=usd&token=base` | Reference price and collapse detection |
 | Evidence | `GET /onchain/networks/solana/pools/{pool}/trades` | Recent sell pressure |
 
-Eligibility for a rating: pool age 1–72 h, `reserve_in_usd` ≥ $10,000, h1 volume ≥ $5,000, a successful `/info` read (so a GT Score benchmark exists), no pending issuance for the mint, and no rating of the same mint in the previous 24 hours. Analyst-only endpoints that return 401/402/403 are recorded as unavailable evidence instead of failing the run.
+Eligibility for a rating: pool age 1â€“72 h, `reserve_in_usd` â‰¥ $10,000, h1 volume â‰¥ $5,000, a successful `/info` read (so a GT Score benchmark exists), no pending issuance for the mint, and no rating of the same mint in the previous 24 hours. Analyst-only endpoints that return 401/402/403 are recorded as unavailable evidence instead of failing the run.
 
 Legacy v1 issuance uses the same three discovery feeds with a narrower window: it considers pools created in the last 24 hours with positive reported liquidity and excludes tokens with an existing CoinGecko listing ID. A fresh pool is a proxy for an early launch. It does not establish the mint's creation time. For each mint, the highest-liquidity eligible pool seen in this scan is pinned. Launchpad metadata identifies completed graduations. The initial budget is three original receipts per scan, prioritized by discovered liquidity. Skips are visible in the ledger.
 
-The worker gathers pool liquidity and trade counts, token metadata and authorities, top-holder PnL, holder history, top traders, and migration information. Each snapshot includes the public API path, collection time, availability, and source fields. Missing upstream values remain unknown. The fixed forecasting method consumes the factors listed in the downloadable methodology. Additional observations support the explanation. GT Score is captured independently for the benchmark. USD, base-token five-minute OHLCV for the pinned pool supplies the reference candle and resolution evidence. [CoinGecko endpoint reference](https://docs.coingecko.com/reference/endpoint-overview) · [Launchpad data](https://www.coingecko.com/en/api/launchpads)
+The worker gathers pool liquidity and trade counts, token metadata and authorities, top-holder PnL, holder history, top traders, and migration information. Each snapshot includes the public API path, collection time, availability, and source fields. Missing upstream values remain unknown. The fixed forecasting method consumes the factors listed in the downloadable methodology. Additional observations support the explanation. GT Score is captured independently for the benchmark. USD, base-token five-minute OHLCV for the pinned pool supplies the reference candle and resolution evidence. [CoinGecko endpoint reference](https://docs.coingecko.com/reference/endpoint-overview) Â· [Launchpad data](https://www.coingecko.com/en/api/launchpads)
 
 ## How Solana is used
 
@@ -118,6 +118,8 @@ Configure separate service environments for the web server and the worker. Keep 
 
 For an existing ledger, set the public key to the publisher already used to sign its receipts and point both services at that ledger. Fund the publisher with mainnet SOL and the treasury with devnet SOL and devnet USDC in its associated token account. The worker checks both cluster genesis hashes at startup. The web checks mainnet when verifying a receipt, so an RPC outage still allows ledger reads and signed claims. Use durable local storage and back up SQLite consistently with its WAL.
 
+For the private operator-run prototype, run `docker compose -f ops/claude/compose.yaml up -d --build` on the worker host. Run `docker exec -it blinktwice-claude claude auth login` and open the displayed URL. Complete any verification in that terminal. Check `docker exec blinktwice-claude claude auth status` for the claude.ai authentication method. The named volume persists the subscription login. From the checkout run `TEST_CLAUDE_SUBSCRIPTION=1 npx tsx --test test/v2-claude-code.test.ts` for a fixture-only authenticated smoke test. Select `ANALYST_BACKEND=claude-code` for the worker after it passes. The worker needs the Docker CLI and access to the daemon on that host. Restore the previous backend setting and restart the worker to roll back.
+
 Set `ANALYST_BACKEND=codex` (with `CODEX_COMMAND` and optionally `CODEX_MODEL`) for the Codex CLI analyst, or `ANTHROPIC_API_KEY` (and optionally `CLAUDE_MODEL`) for the Claude analyst; with neither, v2 uses the deterministic fallback. Optional `OPENAI_API_KEY` applies only to legacy v1 receipts: it enables the v1 analyst to select risk and counterevidence from a fixed vocabulary of observed forecast factors. Values and citations are rendered from the snapshots. Invalid selections, timeouts and unavailable AI service use the deterministic explanation. Optional `ALPHA_INSPECTOR_ORIGIN` enables the separate liquidity-drain signal from the pinned legacy model when all three legacy sources are present. Provider credentials and private service origins stay on the server.
 
 Start the HTTP server with `npm start` in the web environment. Run one scheduler with `npm run agent` in the worker environment. Demo mode needs only the HTTP server.
@@ -148,13 +150,13 @@ Run the same build and start commands as the demo. The API binds to loopback unl
 
 ### v2 (live default)
 
-- **Agent.** The analyst returns `p6h`, `p24h`, a grade and 1–12 claims. Every claim copies an evidence id, field, unit and value; the validator rejects claims whose values are not in the frozen CoinGecko evidence. One correction is allowed, then a versioned hand-set logistic fallback rates the token from the same evidence. Two analyst backends are supported and each rating records which one produced it:
+- **Agent.** The analyst returns `p6h`, `p24h`, a grade and 1â€“12 claims. Every claim copies an evidence id, field, unit and value; the validator rejects claims whose values are not in the frozen CoinGecko evidence. One correction is allowed, then a versioned hand-set logistic fallback rates the token from the same evidence. Two analyst backends are supported and each rating records which one produced it:
   - `ANALYST_BACKEND=codex`: the Codex CLI (`codex exec`, read-only sandbox, JSON-schema output) receives all frozen evidence in one prompt. `CODEX_COMMAND` can point at an isolated container that holds no wallet keys.
   - Claude (`ANTHROPIC_API_KEY`, `CLAUDE_MODEL`): reads up to 12 evidence tool calls through the Anthropic API.
   - Neither configured, a provider error, or an exhausted usage limit: deterministic fallback, recorded with its reason.
 - **Event.** Collapse when a five-minute candle low or a scheduled 30-minute reserve measurement is at or below 20% of its pinned USD reference. Any observed breach proves collapse. Survival requires complete candle and reserve coverage; gaps leave the horizon unresolved.
-- **Benchmark.** `clamp(1 − GT Score / 100, 0.02, 0.98)`, scored with the same Brier loss on the same outcome. Skill = 1 − mean agent Brier / mean benchmark Brier.
-- **Grades** from p24h: AAA < 5%, AA < 10%, A < 20%, BBB < 35%, BB < 50%, B < 65%, CCC < 80%, D ≥ 80%.
+- **Benchmark.** `clamp(1 âˆ’ GT Score / 100, 0.02, 0.98)`, scored with the same Brier loss on the same outcome. Skill = 1 âˆ’ mean agent Brier / mean benchmark Brier.
+- **Grades** from p24h: AAA < 5%, AA < 10%, A < 20%, BBB < 35%, BB < 50%, B < 65%, CCC < 80%, D â‰¥ 80%.
 - **Payout.** When the agent's Brier loss exceeds the benchmark's, the positive difference times the 1 USDC horizon stake is split equally among claimants (rounded down to micro-USDC). Users never pay.
 - **Daily review.** Each UTC day the worker freezes the previous day's due horizons and commits the review hash on mainnet. The methodology is versioned and committed; automatic re-weighting is not implemented.
 
@@ -162,7 +164,7 @@ Run the same build and start commands as the demo. The API binds to loopback unl
 
 - **Event.** Two consecutive, fully observed five-minute candles must close at or below 30% of the reference price. The reference is the last completed candle before confirmation. Only candles wholly inside the horizon count. A later recovery preserves the collapse outcome. A gap that could conceal two consecutive low closes yields an unresolved receipt when no collapse was witnessed.
 - **Provisional estimates.** The v1 heuristic combines liquidity, concentration, developer share, sell fraction, and active authorities. It requires at least two observed risk factors. The 6h estimate is 62% of the 24h estimate before rounding. These coefficients and grade bands are research defaults. No measured accuracy or calibration is claimed.
-- **Benchmark.** Receipts calls collapse at probability ≥ 0.5. The project's GT benchmark calls collapse at GT Score < 50. The scorecard tracks head-to-head comparisons on matched cases and mean Brier loss on resolved forecasts. GT Score is a token score and the threshold is a Receipts convention.
+- **Benchmark.** Receipts calls collapse at probability â‰¥ 0.5. The project's GT benchmark calls collapse at GT Score < 50. The scorecard tracks head-to-head comparisons on matched cases and mean Brier loss on resolved forecasts. GT Score is a token score and the threshold is a Receipts convention.
 - **Scorecard.** `GET /api/scorecard?version=1.0` returns separate 6h and 24h summaries for confirmed receipts in the server's mode. Omit the version for all methods. Each horizon's total equals pending + unresolved + scored. Mean Brier loss uses every scored outcome. Both accuracy rates use the same matched denominator, where a resolved outcome and a pinned GT Score are available. Wins, losses and ties sum to matched. A tie contributes to both correct counts only when both calls were correct. Missing benchmarks count only scored outcomes. Empty denominators return null.
 - **Review.** Each UTC day the worker freezes the previous day's due horizons on its first review pass. Format 2 records the receipt ID, pinned method hash and version, due time, missing evidence and status for each horizon. Summaries group by method and horizon. Active and precommitted shadow losses use scored outcomes only. The snapshot records a decision to retain the method. A late resolution updates the current scorecard while the published review remains frozen. A restart retries stored unsigned reviews, including earlier days. Historical publication bodies retain their original format.
 - **Evaluation.** The calibration endpoint uses the latest 30% of mints in chronological order as a forward holdout, rounded up, within the same mode and optional version filter as the scorecard. Equal start times sort by receipt ID. Each mint gets one original receipt. The result reports scored sample counts, mean estimates and observed frequencies per bin. Small samples and synthetic evaluations support workflow verification only.

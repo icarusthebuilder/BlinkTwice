@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import Button from 'primevue/button'
+import PriceHistory from './PriceHistory.vue'
 import CloseChart from './CloseChart.vue'
 import type { ReceiptDetail } from '../../api/receipts'
 import ResolutionDetails from './ResolutionDetails.vue'
@@ -28,6 +29,13 @@ const reveal = ref(false)
       <section v-for="r in entry.results" :key="r.horizon" class="result">
         <h3>{{ r.horizon }}h · {{ r.outcome }}</h3>
         <p>Against GT Score: {{ r.match }} · Brier score {{ r.brier?.toFixed(3) ?? 'unscored' }}</p>
+        <p v-if="r.outcome === 'collapse'">
+          Two consecutive five-minute closes reached the collapse threshold.
+        </p>
+        <p v-else-if="r.outcome === 'survived'">
+          The recorded prices did not meet the two-close collapse rule.
+        </p>
+        <p v-else>The available prices could not establish an outcome for this window.</p>
         <ResolutionDetails :result="r" />
         <CloseChart
           v-if="entry.start !== null && r.candles.length"
@@ -36,10 +44,7 @@ const reveal = ref(false)
           :hours="r.horizon"
           :reference="entry.receipt.reference[1]"
         />
-        <details>
-          <summary>Settlement candles ({{ r.candles.length }})</summary>
-          <pre>{{ r.source + '\n' }}{{ JSON.stringify(r.candles) }}</pre>
-        </details>
+        <PriceHistory :candles="r.candles" />
       </section>
       <SettlementDetails :entry="entry" />
     </template>

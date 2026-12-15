@@ -89,7 +89,7 @@ export async function auditScan(page: Page, origin: string): Promise<void> {
   for (const summary of ['Candidate identifiers', 'Source paths and scan ID']) {
     await page.getByText(summary, { exact: true }).press('Enter')
   }
-  assert.equal(await page.getByText(longId, { exact: true }).first().isVisible(), true)
+  await page.getByText(longId, { exact: true }).first().waitFor({ state: 'visible' })
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await page.unroute(path)
   await page.route(path, (route) =>

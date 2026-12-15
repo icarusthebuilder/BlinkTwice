@@ -10,6 +10,7 @@ import {
   type Rating,
 } from './rating-rules'
 import { methodology } from './methodology'
+import { claudeCodeAnalyst } from './claude-code-analyst'
 import { codexAnalyst } from './codex-analyst'
 
 export const rubricVersion = 'v2-collapse-analyst-1'
@@ -49,6 +50,7 @@ export interface AnalystSession {
 }
 
 export function configuredAnalyst(): AnalystSession | null {
+  if (process.env.ANALYST_BACKEND === 'claude-code') return claudeCodeAnalyst(rubric)
   if (process.env.ANALYST_BACKEND === 'codex') return codexAnalyst(rubric)
   if (!process.env.ANTHROPIC_API_KEY) return null
   const client = new Anthropic({ maxRetries: 0, timeout: 45000 })
