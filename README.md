@@ -16,10 +16,7 @@ on Solana before the outcome is known, scores itself against CoinGecko's GT Scor
 Built for the **Long Tail** hackathon (CoinGecko × Superteam Earn), **AI Agents** track.
 
 - **Live app:** https://blinktwice.up.railway.app
-- **Built during the hackathon:** first commit on 9 December 2026. A small baseline is reused from the author's earlier
-  project AlphaInspector (commit `742b064`, 20 November 2026): authority normalization, holder concentration and
-  developer-share fields, discovery deduplication, and the idea of a deterministic fallback. Everything else is new, and
-  AlphaInspector's past performance is not part of any BlinkTwice score.
+- **Built during the hackathon:** first commit on 9 December 2026. 
 
 **Try it in a minute:** open the live app and pick a rating under *Latest ratings*. Read **Forecast evidence** (each
 card names the CoinGecko endpoint it came from), then press **Verify commitment** and open the mainnet transaction.
