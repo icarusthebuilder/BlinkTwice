@@ -21,7 +21,7 @@ const rate = (value: number | null): string => (value === null ? '—' : percent
         <thead>
           <tr>
             <th scope="col">Receipt</th>
-            <th scope="col">Receipts</th>
+            <th scope="col">BlinkTwice</th>
             <th scope="col">GT</th>
             <th scope="col">Excess loss</th>
           </tr>
@@ -50,7 +50,7 @@ const rate = (value: number | null): string => (value === null ? '—' : percent
           <tr>
             <th scope="col">UTC day</th>
             <th scope="col">Scored</th>
-            <th scope="col">Receipts</th>
+            <th scope="col">BlinkTwice</th>
             <th scope="col">GT</th>
           </tr>
         </thead>

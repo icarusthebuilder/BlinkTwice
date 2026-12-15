@@ -5,7 +5,7 @@ import { percent } from '../../theme/format'
 
 defineProps<{ horizons: HorizonScorecard[] }>()
 const outcomes = [
-  ['wins', 'Receipts wins'],
+  ['wins', 'BlinkTwice wins'],
   ['losses', 'GT wins'],
   ['ties', 'Ties'],
   ['missingBenchmark', 'Scored without GT'],
@@ -45,10 +45,10 @@ const outcomes = [
           <th scope="row">Matched receipts</th>
           <td v-for="row in horizons" :key="row.horizon">{{ row.matched }}</td>
         </tr>
-        <tr v-for="source in ['Receipts', 'GT'] as const" :key="source">
+        <tr v-for="source in ['BlinkTwice', 'GT'] as const" :key="source">
           <th scope="row">{{ source }} accuracy</th>
           <td v-for="row in horizons" :key="row.horizon">
-            <template v-if="source === 'Receipts' && row.agentAccuracy !== null"
+            <template v-if="source === 'BlinkTwice' && row.agentAccuracy !== null"
               >{{ percent(row.agentAccuracy) }}
               <small>{{ row.agentCorrect }}/{{ row.matched }} correct</small></template
             >

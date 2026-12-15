@@ -65,7 +65,7 @@ export async function auditScorecard(page: Page, origin: string): Promise<void> 
         .getByRole('cell')
         .nth(index)
     for (const [label, rate, correct] of [
-      ['Receipts accuracy', row.agentAccuracy, row.agentCorrect],
+      ['BlinkTwice accuracy', row.agentAccuracy, row.agentCorrect],
       ['GT accuracy', row.benchmarkAccuracy, row.benchmarkCorrect],
     ] as const) {
       assert.equal(
@@ -77,7 +77,7 @@ export async function auditScorecard(page: Page, origin: string): Promise<void> 
     }
     for (const [label, count] of [
       ['Matched receipts', row.matched],
-      ['Receipts wins', row.wins],
+      ['BlinkTwice wins', row.wins],
       ['GT wins', row.losses],
       ['Ties', row.ties],
       ['Scored without GT', row.missingBenchmark],

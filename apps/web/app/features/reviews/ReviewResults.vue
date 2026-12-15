@@ -44,7 +44,7 @@ const visibleResults = computed(() =>
             <small>Due {{ date(row.due) }}</small>
           </div>
           <p>
-            Receipts Brier <strong>{{ row.agentBrier ?? '—' }}</strong> · GT Brier
+            BlinkTwice Brier <strong>{{ row.agentBrier ?? '—' }}</strong> · GT Brier
             <strong>{{ row.benchmarkBrier ?? '—' }}</strong>
           </p>
           <RouterLink

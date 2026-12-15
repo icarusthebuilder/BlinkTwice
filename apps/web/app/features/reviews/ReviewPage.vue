@@ -70,7 +70,7 @@ void refresh()
           </p>
           <dl class="means">
             <div>
-              <dt>Receipts mean Brier</dt>
+              <dt>BlinkTwice mean Brier</dt>
               <dd>{{ formatLoss(summary.meanAgentBrier) }}</dd>
             </div>
             <div>

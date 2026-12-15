@@ -1,5 +1,5 @@
 {
-  "name": "receipts-solana",
+  "name": "blinktwice",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -17,6 +17,7 @@
     "preflight:market": "tsx --env-file-if-exists=.env apps/agent/preflight-cli.ts --market-only",
     "verify": "tsx apps/agent/verify.ts",
     "test:browser": "tsx test/browser.ts",
+    "screenshots": "tsx scripts/screenshots.ts",
     "agent": "tsx --env-file-if-exists=.env apps/agent/main.ts",
     "build:nitro": "npm run build -w @receipts/web",
     "dev:nitro": "npm run dev -w @receipts/web",

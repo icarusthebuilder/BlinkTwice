@@ -81,7 +81,7 @@ export function replayRating(db: DatabaseSync, id: string): RatingRecord {
     )
       throw Error('Fallback replay mismatch')
   } else {
-    if (record.path !== 'claude' || !record.model || record.reason || record.contributions.length)
+    if (!['claude', 'codex'].includes(record.path) || !record.model || record.reason || record.contributions.length)
       throw Error('Invalid analyst provenance')
     validatedRating(
       record.rating,

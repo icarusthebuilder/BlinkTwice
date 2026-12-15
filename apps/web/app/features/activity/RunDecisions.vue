@@ -4,6 +4,8 @@ import type { Mode } from '@receipts/contracts/receipts'
 import { ratingIdentity } from '../ratings/rating-identity'
 import { discoveryLabel, scanLabel } from './scan-copy'
 
+const analystLabels = { fallback: 'Deterministic fallback', claude: 'Claude', codex: 'Codex' } as const
+
 defineProps<{ decisions: ScanDecision[]; mode: Mode }>()
 </script>
 <template>
@@ -28,7 +30,7 @@ defineProps<{ decisions: ScanDecision[]; mode: Mode }>()
           <p>Source · {{ discoveryLabel(decision.source) }}</p>
           <p v-if="decision.analystMode">
             Analyst ·
-            {{ decision.analystMode === 'fallback' ? 'Deterministic fallback' : 'Claude' }}
+            {{ analystLabels[decision.analystMode] }}
           </p>
           <p v-if="decision.fallbackReason">{{ scanLabel(decision.fallbackReason) }}</p>
           <details>

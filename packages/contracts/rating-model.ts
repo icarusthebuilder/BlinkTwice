@@ -128,7 +128,7 @@ export interface RatingEvidence {
 export type FallbackReason =
   'no_api_key' | 'provider_failure' | 'tool_budget' | 'invalid_rating' | 'invalid_tool'
 export interface AnalystDecision {
-  path: 'claude' | 'fallback'
+  path: 'claude' | 'codex' | 'fallback'
   model: string | null
   reason: FallbackReason | null
   calls: EvidenceTool[]

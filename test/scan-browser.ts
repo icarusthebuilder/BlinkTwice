@@ -92,4 +92,18 @@ export async function auditScan(page: Page, origin: string): Promise<void> {
   assert.equal(await page.getByText(longId, { exact: true }).first().isVisible(), true)
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await page.unroute(path)
+  await page.route(path, (route) =>
+    route.fulfill({
+      json: {
+        ...detail,
+        run: {
+          ...detail.run,
+          decisions: [{ ...detail.run.decisions[0], analystMode: 'codex', fallbackReason: null }],
+        },
+      },
+    }),
+  )
+  await page.reload()
+  await page.getByText(/Analyst.*Codex/).waitFor()
+  await page.unroute(path)
 }

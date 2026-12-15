@@ -38,7 +38,7 @@ void refresh()
         <p>Lower is better. Both means use the same scored forecasts.</p>
         <dl class="score-pair">
           <div>
-            <dt>Receipts forecast</dt>
+            <dt>BlinkTwice forecast</dt>
             <dd>{{ formatLoss(result.agent) }}</dd>
           </div>
           <div>
@@ -47,7 +47,7 @@ void refresh()
           </div>
         </dl>
         <p>
-          Receipts converts CoinGecko’s GT Score to a collapse probability for the benchmark. A dash
+          BlinkTwice converts CoinGecko’s GT Score to a collapse probability for the benchmark. A dash
           means unavailable.
         </p>
       </div>
