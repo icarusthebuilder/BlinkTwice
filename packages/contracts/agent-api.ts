@@ -33,7 +33,7 @@ export interface ScanDecision {
   reason: string | null
   rating?: string | null
   receipt?: string | null
-  analystMode?: 'fallback' | 'claude' | null
+  analystMode?: 'fallback' | 'claude' | 'codex' | null
   fallbackReason?: string | null
 }
 export interface ScanRunDetail extends ScanRunSummary {

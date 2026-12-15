@@ -39,7 +39,7 @@ void refresh()
         </p>
         <p>{{ summary.pending }} pending · {{ summary.unresolved }} unresolved</p>
         <dl>
-          <dt>Receipts mean Brier</dt>
+          <dt>BlinkTwice mean Brier</dt>
           <dd>{{ summary.meanAgentBrier ?? '—' }}</dd>
           <dt>GT mean Brier</dt>
           <dd>{{ summary.meanBenchmarkBrier ?? '—' }}</dd>

@@ -10,9 +10,10 @@ import {
   type Rating,
 } from './rating-rules'
 import { methodology } from './methodology'
+import { codexAnalyst } from './codex-analyst'
 
 export const rubricVersion = 'v2-collapse-analyst-1'
-const rubric = [
+export const rubric = [
   'Estimate probabilities of the specified collapse event within 6 and 24 hours using only the supplied evidence.',
   methodology.event,
   'The remaining fraction is ' +
@@ -40,10 +41,15 @@ type Feedback =
   { evidence: RatingEvidence[] } | { results: ToolResultBlockParam[] } | { correction: string }
 export interface AnalystSession {
   model: string
+  /** Which analyst produced the rating. Defaults to 'claude'. */
+  provider?: 'claude' | 'codex'
+  /** True when the session receives all frozen evidence up front instead of calling tools. */
+  preloaded?: boolean
   next(feedback: Feedback): Promise<Turn>
 }
 
 export function configuredAnalyst(): AnalystSession | null {
+  if (process.env.ANALYST_BACKEND === 'codex') return codexAnalyst(rubric)
   if (!process.env.ANTHROPIC_API_KEY) return null
   const client = new Anthropic({ maxRetries: 0, timeout: 45000 })
   const model = process.env.CLAUDE_MODEL || 'claude-opus-5-5'
@@ -93,7 +99,7 @@ export function configuredAnalyst(): AnalystSession | null {
 export type FallbackReason =
   'no_api_key' | 'provider_failure' | 'tool_budget' | 'invalid_rating' | 'invalid_tool'
 export interface AnalystDecision {
-  path: 'claude' | 'fallback'
+  path: 'claude' | 'codex' | 'fallback'
   model: string | null
   reason: FallbackReason | null
   calls: EvidenceTool[]
@@ -121,6 +127,12 @@ export async function analyzeEvidence(
     }
   }
   if (!session) return fallback('no_api_key')
+  if (session.preloaded)
+    for (const source of evidence)
+      if (source.tool !== 'eligibility') {
+        calls.push(source.tool)
+        visible.push(source)
+      }
   let feedback: Feedback = { evidence: visible.slice() }
   while (true) {
     let turn: Turn
@@ -156,7 +168,7 @@ export async function analyzeEvidence(
     try {
       const rating = validatedRating(turn.candidate, visible)
       return {
-        path: 'claude',
+        path: session.provider ?? 'claude',
         model: session.model,
         calls,
         corrections,

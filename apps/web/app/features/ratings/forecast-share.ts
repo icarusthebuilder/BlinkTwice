@@ -17,7 +17,7 @@ export function shareQuery(query: LocationQuery, citationCount: number): Locatio
 export function forecastText(detail: RatingDetail, url: string): string {
   const { grade, p6h, p24h } = detail.analyst.rating
   return [
-    `Receipts · ${detail.mode === 'demo' ? 'Demo' : 'Live'} · Mint ${detail.receipt.mint}`,
+    `BlinkTwice · ${detail.mode === 'demo' ? 'Demo' : 'Live'} · Mint ${detail.receipt.mint}`,
     `Grade ${grade} · Collapse forecast: 6h ${percent(p6h)} / 24h ${percent(p24h)}`,
     url,
   ].join('\n')

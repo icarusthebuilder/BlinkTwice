@@ -27,11 +27,11 @@ void refresh()
     <article aria-label="Paired Brier losses">
       <h3>Mean Brier loss</h3>
       <p>
-        Lower is better. Both means use the same scored forecasts. Receipts maps CoinGecko’s GT
+        Lower is better. Both means use the same scored forecasts. BlinkTwice maps CoinGecko’s GT
         Score to a collapse probability.
       </p>
       <dl>
-        <dt>Receipts</dt>
+        <dt>BlinkTwice</dt>
         <dd>{{ loss(result.agent) }}</dd>
         <dt>GT benchmark</dt>
         <dd>{{ loss(result.benchmark) }}</dd>
@@ -52,7 +52,7 @@ void refresh()
       <thead>
         <tr>
           <th>Receipt</th>
-          <th>Receipts</th>
+          <th>BlinkTwice</th>
           <th>GT</th>
           <th>Excess loss</th>
         </tr>
@@ -79,7 +79,7 @@ void refresh()
         <tr>
           <th>UTC day</th>
           <th>Scored</th>
-          <th>Receipts</th>
+          <th>BlinkTwice</th>
           <th>GT</th>
         </tr>
       </thead>

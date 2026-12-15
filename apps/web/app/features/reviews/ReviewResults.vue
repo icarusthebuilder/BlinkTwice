@@ -36,7 +36,7 @@ const visibleResults = computed(() =>
       <li v-for="row in visibleResults" :key="row.receipt + ':' + row.horizon">
         <strong>{{ row.horizon }}h · {{ row.outcome }}</strong>
         <small>Due {{ date(row.due) }}</small>
-        <p>Receipts Brier {{ row.agentBrier ?? '—' }} · GT Brier {{ row.benchmarkBrier ?? '—' }}</p>
+        <p>BlinkTwice Brier {{ row.agentBrier ?? '—' }} · GT Brier {{ row.benchmarkBrier ?? '—' }}</p>
         <small
           >Receipt <code>{{ row.receipt }}</code></small
         >

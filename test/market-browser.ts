@@ -49,7 +49,7 @@ export async function auditMarketPools(page: Page, origin: string): Promise<void
     await page.setViewportSize({ width, height: 900 })
     await page.goto(origin + '/#/market')
     await page.reload()
-    await page.getByRole('columnheader', { name: /Receipts rating.*Simulated ratings/s }).waitFor()
+    await page.getByRole('columnheader', { name: /BlinkTwice rating.*Simulated ratings/s }).waitFor()
     const rated = page.getByRole('row').filter({ hasText: 'Rated pool' })
     const unrated = page.getByRole('row').filter({ hasText: 'New pool' })
     assert.equal(

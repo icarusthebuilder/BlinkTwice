@@ -42,7 +42,7 @@ onUnmounted(() => clearInterval(timer))
           <th scope="col">Pool</th>
           <th scope="col">Liquidity (USD)</th>
           <th scope="col">
-            Receipts rating
+            BlinkTwice rating
             <small>{{
               result.ratingsMode === 'demo' ? 'Simulated ratings' : 'Live ratings'
             }}</small>

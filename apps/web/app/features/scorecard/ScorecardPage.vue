@@ -53,7 +53,7 @@ watch(
       <dl>
         <dt>Scored / unresolved / pending</dt>
         <dd>{{ row.scored }} / {{ row.unresolved }} / {{ row.pending }}</dd>
-        <dt>Receipts accuracy</dt>
+        <dt>BlinkTwice accuracy</dt>
         <dd>
           {{ row.agentAccuracy === null ? '—' : percent(row.agentAccuracy) }} ({{
             row.agentCorrect

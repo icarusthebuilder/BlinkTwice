@@ -31,7 +31,7 @@ export async function auditReviews(page: Page, origin: string): Promise<void> {
     .filter({ hasText: loss.receipt })
     .filter({ hasText: loss.horizon + 'h ·' })
   await row
-    .getByText('Receipts Brier ' + loss.agentBrier + ' · GT Brier ' + loss.benchmarkBrier)
+    .getByText('BlinkTwice Brier ' + loss.agentBrier + ' · GT Brier ' + loss.benchmarkBrier)
     .waitFor()
   await row.getByText(loss.methodologyHash, { exact: true }).waitFor()
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -87,8 +87,8 @@ export async function auditReviews(page: Page, origin: string): Promise<void> {
   unavailable = false
   await page.getByRole('button', { name: 'Retry' }).click()
   await page.getByText('Awaiting publication').waitFor()
-  await page.getByText('Receipts Brier 0 · GT Brier 0').waitFor()
-  assert.equal(await page.getByText('Receipts Brier — · GT Brier —').count(), 2)
+  await page.getByText('BlinkTwice Brier 0 · GT Brier 0').waitFor()
+  assert.equal(await page.getByText('BlinkTwice Brier — · GT Brier —').count(), 2)
   assert.equal(await explorer.count(), 0)
   await filter.click()
   await page.getByText('No scored forecast lost to GT on this day.').waitFor()

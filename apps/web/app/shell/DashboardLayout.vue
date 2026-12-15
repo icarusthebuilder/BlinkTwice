@@ -15,10 +15,13 @@ const { feed, error, refresh } = useLedgerFeed(usesFeed)
       <main class="layout-main">
         <DataState v-if="error && usesFeed" kind="error" :message="error" retry @retry="refresh" />
         <slot v-if="!usesFeed || feed" :feed="usesFeed ? feed : undefined" />
-        <DataState v-else-if="!error" kind="loading" message="Loading receipts?" />
+        <DataState v-else-if="!error" kind="loading" message="Loading receipts…" />
       </main>
       <footer>
-        Market data integration · <a href="https://www.coingecko.com/en/api">CoinGecko API</a>
+        Data provided by
+        <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a>
+        · On-chain data provided by
+        <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a>
       </footer>
     </div>
   </div>

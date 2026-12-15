@@ -26,7 +26,7 @@ export async function auditForecastShare(page: Page, origin: string): Promise<vo
     await page.getByRole('status').filter({ hasText: 'Forecast copied' }).waitFor()
     const lines = (await page.evaluate(() => navigator.clipboard.readText())).split(/\r?\n/)
     assert.deepEqual(lines, [
-      'Receipts · Demo · Mint ' + detail.receipt.mint,
+      'BlinkTwice · Demo · Mint ' + detail.receipt.mint,
       secondLine,
       receipt + expected,
     ])
@@ -57,7 +57,7 @@ export async function auditForecastShare(page: Page, origin: string): Promise<vo
       })
       await button.click()
       const field = page.getByRole('textbox', { name: 'Copy the selected forecast text' })
-      const text = ['Receipts · Live · Mint ' + detail.receipt.mint, secondLine, receipt].join('\n')
+      const text = ['BlinkTwice · Live · Mint ' + detail.receipt.mint, secondLine, receipt].join('\n')
       assert.equal(await field.inputValue(), text)
       assert.ok(
         await field.evaluate(

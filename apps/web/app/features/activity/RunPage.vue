@@ -52,7 +52,12 @@ void refresh()
         <small>Source · {{ decision.source }}</small>
         <p v-if="decision.reason">{{ decision.reason }}</p>
         <p v-if="decision.analystMode">
-          {{ decision.analystMode === 'fallback' ? 'Deterministic fallback' : 'Claude'
+          {{
+            decision.analystMode === 'fallback'
+              ? 'Deterministic fallback'
+              : decision.analystMode === 'codex'
+                ? 'Codex'
+                : 'Claude'
           }}<span v-if="decision.fallbackReason"> · {{ decision.fallbackReason }}</span>
         </p>
         <RouterLink

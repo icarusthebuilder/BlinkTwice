@@ -6,7 +6,7 @@ defineProps<{ result: Resolution }>()
 <template>
   <template v-if="result.resolutionTrace">
     <p>
-      Receipts called {{ result.resolutionTrace.agentCall }} · GT benchmark called
+      BlinkTwice called {{ result.resolutionTrace.agentCall }} · GT benchmark called
       {{ result.resolutionTrace.benchmarkCall ?? 'unavailable' }}
     </p>
     <p v-if="result.outcome === 'collapse' && result.resolutionTrace.decisivePair">
