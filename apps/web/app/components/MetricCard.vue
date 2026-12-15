@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import MetricCount from './MetricCount.vue'
+
 defineProps<{
   label: string
   value: number | string
@@ -10,7 +12,11 @@ defineProps<{
 <template>
   <div class="metric-card" :class="tone">
     <dt>{{ label }}</dt>
-    <dd>{{ value }}</dd>
+    <dd>
+      <MetricCount v-if="typeof value === 'number'" :value="value" /><template v-else>{{
+        value
+      }}</template>
+    </dd>
     <i v-if="icon" class="pi" :class="icon" aria-hidden="true" />
   </div>
 </template>

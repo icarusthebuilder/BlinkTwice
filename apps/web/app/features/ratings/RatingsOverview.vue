@@ -11,7 +11,7 @@ const settledCount = computed(
 </script>
 
 <template>
-  <dl class="ratings-overview" aria-label="Forecast summary">
+  <dl class="ratings-overview panel-reveal" aria-label="Forecast summary">
     <MetricCard label="Issued ratings" :value="ratings.length" tone="neutral" icon="pi-clone" />
     <MetricCard label="Active forecasts" :value="openCount" tone="mint" icon="pi-wave-pulse" />
     <MetricCard

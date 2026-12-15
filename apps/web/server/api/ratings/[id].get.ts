@@ -1,6 +1,7 @@
 import { readRatingState } from '../../rating-state'
 import type { RatingDetail } from '@receipts/contracts/rating-api'
 import { readReceipt } from '@receipts/engine/v2/issued-receipt'
+import { ratingSummary } from '@receipts/engine/v2/rating-summary'
 import { methodology } from '@receipts/engine/v2/methodology'
 import { replayRating } from '@receipts/engine/v2/rating-store'
 import { getRouterParam } from 'h3'
@@ -20,6 +21,7 @@ export default apiHandler((event) => {
     id,
     mode,
     receipt,
+    token: ratingSummary(db, id).token,
     ...row,
     claimDeadline: row.start === null ? null : Number(row.start) + receipt.claimSeconds,
     analyst: replayRating(db, receipt.rating),

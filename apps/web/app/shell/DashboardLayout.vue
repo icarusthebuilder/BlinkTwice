@@ -9,8 +9,26 @@ const usesFeed = computed(() => route.name === 'ledger' || route.name === 'score
 const { feed, error, refresh } = useLedgerFeed(usesFeed)
 </script>
 <template>
-  <div class="layout-wrapper" :class="{ 'ratings-home': route.name === 'ratings' }">
-    <DashboardTopbar :mode="usesFeed ? feed?.mode : undefined" />
+  <div
+    class="layout-wrapper"
+    :class="{
+      'ratings-home': [
+        'ratings',
+        'rating',
+        'track-record',
+        'reviews',
+        'review',
+        'market',
+        'activity',
+        'scan-run',
+        'ledger',
+        'receipt',
+        'scorecard',
+        'missing',
+      ].includes(String(route.name)),
+    }"
+  >
+    <DashboardTopbar />
     <div class="layout-main-container">
       <main class="layout-main">
         <DataState v-if="error && usesFeed" kind="error" :message="error" retry @retry="refresh" />

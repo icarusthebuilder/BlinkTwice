@@ -29,7 +29,8 @@ watchPostEffect(() => {
 <template>
   <h2>Forecast evidence</h2>
   <p>{{ analyst.path === 'fallback' ? 'Deterministic fallback' : analyst.model }}</p>
-  <ul ref="evidenceList" class="rating-evidence">
+  <p v-if="!citations.length">No cited observations are available for this forecast.</p>
+  <ul v-else ref="evidenceList" class="rating-evidence">
     <li
       v-for="({ claim, source, influence }, index) in citations"
       :key="index"
@@ -48,10 +49,33 @@ watchPostEffect(() => {
       >
       <p>{{ evidenceCopy(claim) }}</p>
       <template v-if="source"
-        ><small>Observed {{ claim.value }} {{ claim.unit }} · {{ date(source.at) }}</small
+        ><small>Observed {{ date(source.at) }}</small
         ><code>{{ source.source }}</code></template
       >
       <small v-else>Citation unavailable</small>
     </li>
   </ul>
 </template>
+
+<style scoped>
+.rating-evidence {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--brand-gap);
+  margin: 1rem 0 0;
+}
+.rating-evidence li {
+  background: var(--brand-canvas);
+  border: 1px solid var(--brand-border);
+  border-radius: var(--brand-card-radius);
+  padding: 1rem;
+}
+.rating-evidence p {
+  margin: 0.5rem 0;
+}
+.rating-evidence code {
+  display: block;
+  font-size: 0.78rem;
+  margin-top: 0.45rem;
+}
+</style>

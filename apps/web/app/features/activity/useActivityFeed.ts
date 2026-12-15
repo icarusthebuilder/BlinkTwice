@@ -1,11 +1,11 @@
-import { shallowRef, type Ref } from 'vue'
+import { computed, shallowReactive, shallowRef, type Ref } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 import type { FeedData, FeedPayloads } from '@receipts/contracts/agent-api'
 import { useAgentFeed } from '../../api/useAgentFeed'
-import { percent } from '../../theme/format'
-import { usdc } from '../ratings/rating-format'
+import { activityToken, forecastCopy, outcomeCopy, payoutCopy, scanCopy } from './activity-copy'
 
 interface FeedRow {
+  ratingKey?: string
   cursor: number
   mode: 'demo' | 'live'
   title: string
@@ -18,6 +18,7 @@ export function useActivityFeed(runFinished: (run: FeedData<'run.finished'>) => 
   connection: Ref<string>
 } {
   const rows = shallowRef<FeedRow[]>([])
+  const tokenNames = shallowReactive(new Map<string, string>())
   function record<K extends keyof FeedPayloads>(
     format: (payload: FeedData<K>) => Omit<FeedRow, 'cursor' | 'mode'>,
   ): (payload: FeedData<K>, cursor: number) => void {
@@ -37,39 +38,34 @@ export function useActivityFeed(runFinished: (run: FeedData<'run.finished'>) => 
     'run.finished': record((run) => {
       runFinished(run)
       return {
-        title: 'Run finished',
-        summary: 'Scan #' + run.id + ' · ' + run.status + ' · ' + run.confirmed + ' confirmed',
+        ...scanCopy(run),
         to: { name: 'scan-run', params: { id: run.id } },
       }
     }),
-    'rating.created': record((receipt) => ({
-      title: 'Rating created',
-      summary:
-        receipt.mint +
-        ' · ' +
-        receipt.grade +
-        ' · ' +
-        percent(receipt.p24h) +
-        ' collapse risk at 24h',
-      to: rating(receipt.id),
-    })),
+    'rating.created': record((receipt) => {
+      const token = activityToken(receipt)
+      if (token) {
+        tokenNames.set(receipt.mode + '/' + receipt.id, token)
+        if (tokenNames.size > 100) tokenNames.delete(tokenNames.keys().next().value!)
+      }
+      return { ...forecastCopy(receipt), to: rating(receipt.id) }
+    }),
     'rating.resolved': record((result) => ({
-      title: 'Rating resolved',
-      summary:
-        result.horizon +
-        'h · ' +
-        (result.y ? 'Collapse' : 'Survived') +
-        ' · Agent Brier ' +
-        result.brierAgent +
-        ' · GT Brier ' +
-        result.brierBaseline,
+      ...outcomeCopy(result),
+      ratingKey: result.mode + '/' + result.id,
       to: rating(result.id, result.horizon),
     })),
     'payout.sent': record((payment) => ({
-      title: 'Payout sent',
-      summary: payment.horizon + 'h · ' + usdc(payment.amountMicros) + ' · ' + payment.wallet,
+      ...payoutCopy(payment),
+      ratingKey: payment.mode + '/' + payment.id,
       to: rating(payment.id, payment.horizon),
     })),
   })
-  return { rows, connection }
+  const labeledRows = computed(() =>
+    rows.value.map((row) => {
+      const token = row.ratingKey && tokenNames.get(row.ratingKey)
+      return token ? { ...row, title: token + ': ' + row.title } : row
+    }),
+  )
+  return { rows: labeledRows, connection }
 }

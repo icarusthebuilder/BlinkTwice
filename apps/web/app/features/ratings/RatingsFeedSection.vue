@@ -39,7 +39,7 @@ defineExpose({ focusHeading })
     kind="empty"
     message="No v2 ratings have been issued yet."
   />
-  <section v-else-if="result" class="ledger-panel rating-feed" aria-label="Latest v2 ratings">
+  <section v-else-if="result" class="ledger-panel rating-feed panel-reveal" aria-label="Latest v2 ratings">
     <RatingFeedRow
       v-for="rating in result.items"
       :key="rating.id"

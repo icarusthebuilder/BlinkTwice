@@ -6,7 +6,9 @@ import { auditRatingsFeed } from './ratings-feed-browser'
 import { auditMarketPools } from './market-browser'
 import { auditForecastShare } from './forecast-share-browser'
 import { auditActivity } from './activity-browser'
+import { auditLedger } from './ledger-browser'
 import { auditReviews } from './reviews-browser'
+import { auditTrackRecord } from './track-record-browser'
 import { auditRatingClaim } from './rating-claim-browser'
 import { auditOrchid, auditScorecard } from './judge-walkthrough'
 
@@ -33,6 +35,13 @@ try {
   await auditForecastShare(page, origin)
   await auditActivity(page, origin)
   await auditReviews(page, origin)
+  await auditTrackRecord(page, origin)
+  const ledgerPage = await context.newPage()
+  try {
+    await auditLedger(ledgerPage, origin)
+  } finally {
+    await ledgerPage.close()
+  }
   const claimPage = await browser.newPage()
   try {
     await auditRatingClaim(claimPage, origin)

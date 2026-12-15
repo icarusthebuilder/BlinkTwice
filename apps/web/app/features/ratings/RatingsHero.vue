@@ -17,10 +17,10 @@ defineEmits<{ browse: [] }>()
       </Button>
     </div>
     <RouterLink class="record-cover" to="/track-record" aria-label="Compare all committed ratings">
-      <picture aria-hidden="true">
-        <source media="(max-width: 600px)" srcset="/brand/double-lens-mobile.webp" />
-        <img src="/brand/double-lens.webp" alt="" fetchpriority="high" />
-      </picture>
+      <div class="record-robot" aria-hidden="true">
+        <img src="/brand/robot-observe.webp" alt="" fetchpriority="high" />
+        <img class="robot-blink" src="/brand/robot-blink.webp" alt="" />
+      </div>
       <span class="record-icon" aria-hidden="true"><i class="pi pi-arrow-up-right" /></span>
       <div class="record-caption">
         <span>Forecast performance</span>

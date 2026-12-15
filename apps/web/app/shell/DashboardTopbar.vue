@@ -3,10 +3,8 @@ import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import Drawer from 'primevue/drawer'
 import Button from 'primevue/button'
+import RobotBrand from './RobotBrand.vue'
 import DashboardNav from './DashboardNav.vue'
-import ModeIndicator from '../components/ModeIndicator.vue'
-import type { Mode } from '@receipts/contracts/receipts'
-defineProps<{ mode?: Mode }>()
 const route = useRoute()
 const menuOpen = ref(false)
 const menuTrigger = ref<HTMLButtonElement>()
@@ -32,11 +30,9 @@ watch(
       aria-controls="mobile-navigation"
       text
       @click="openMenu"
-    /><RouterLink class="brand" to="/"
-      ><span class="lens-mark" aria-hidden="true" />BlinkTwice</RouterLink
-    >
+    />
+    <RobotBrand />
     <div class="desktop-nav"><DashboardNav /></div>
-    <ModeIndicator v-if="mode" :mode="mode" />
   </header>
   <Drawer
     id="mobile-navigation"

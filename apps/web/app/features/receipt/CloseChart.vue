@@ -52,6 +52,11 @@ onUnmounted(() => observer.disconnect())
       :aria-label="hours + '-hour closing prices and collapse threshold'"
       role="img"
     ></canvas>
-    <figcaption>Five-minute closes. Dashed line marks the collapse threshold.</figcaption>
+    <figcaption>
+      Five-minute closes over {{ hours }} hours. The dashed line marks the collapse threshold ({{
+        reference * 0.3
+      }}
+      USD). Each candle’s timestamp and close appear below.
+    </figcaption>
   </figure>
 </template>

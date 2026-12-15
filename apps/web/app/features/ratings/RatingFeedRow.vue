@@ -7,28 +7,15 @@ import { commitmentLabel } from './rating-format'
 import { computed } from 'vue'
 import TokenAvatar from '../../components/TokenAvatar.vue'
 import { evidenceCopy } from './evidence-copy'
+import { ratingIdentity } from './rating-identity'
 const props = defineProps<{ rating: RatingSummary; mode: Mode }>()
-const demoTokens: Record<string, NonNullable<RatingSummary['token']>> = {
-  ['1'.repeat(32)]: { name: 'Solstice', symbol: 'SOLS', imageUrl: '/brand/demo-solstice.svg' },
-  ['3'.repeat(32)]: { name: 'Tidal', symbol: 'TIDE', imageUrl: '/brand/demo-tidal.svg' },
-}
-const token = computed(
-  () => props.rating.token ?? (props.mode === 'demo' ? demoTokens[props.rating.mint] : undefined),
-)
-const shortMint = computed(() =>
-  props.rating.mint.length > 16
-    ? props.rating.mint.slice(0, 7) + '…' + props.rating.mint.slice(-6)
-    : props.rating.mint,
-)
+const token = computed(() => ratingIdentity(props.rating.mint, props.mode, props.rating.token))
 </script>
 
 <template>
   <article class="rating-row">
     <header class="token-heading">
-      <TokenAvatar
-        :image-url="token?.imageUrl"
-        :initials="(token?.symbol || token?.name || rating.mint).slice(0, 2).toUpperCase()"
-      />
+      <TokenAvatar :image-url="token.imageUrl" :initials="token.initials" />
       <div>
         <small
           >{{
@@ -39,9 +26,9 @@ const shortMint = computed(() =>
           rating</small
         >
         <RouterLink class="token-link" :to="{ name: 'rating', params: { id: rating.id } }">{{
-          token?.name || token?.symbol || shortMint
+          token.name
         }}</RouterLink>
-        <span v-if="token?.symbol && token.name" class="token-symbol">{{ token.symbol }}</span>
+        <span v-if="token.symbol" class="token-symbol">{{ token.symbol }}</span>
         <details>
           <summary>Token address</summary>
           <code>{{ rating.mint }}</code>

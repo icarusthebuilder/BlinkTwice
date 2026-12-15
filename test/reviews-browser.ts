@@ -36,9 +36,11 @@ export async function auditReviews(page: Page, origin: string): Promise<void> {
   await row.getByText(loss.methodologyHash, { exact: true }).waitFor()
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await row.getByRole('link', { name: 'Open receipt' }).click()
-  const panel = page.locator('article[data-horizon="' + loss.horizon + '"]:focus')
+  const panel = page.locator('article[data-horizon="' + loss.horizon + '"]')
   await panel.waitFor()
+  assert.ok(await panel.evaluate((el) => document.activeElement === el))
   assert.ok(page.url().includes('/ratings/' + loss.receipt + '?horizon=' + loss.horizon))
+  await panel.locator('summary').click()
   for (const score of [loss.agentBrier, loss.benchmarkBrier])
     await panel.getByText(String(score), { exact: true }).first().waitFor()
 

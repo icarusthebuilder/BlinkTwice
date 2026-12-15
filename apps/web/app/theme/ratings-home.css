@@ -13,10 +13,6 @@
   background: var(--brand-surface);
   border-color: var(--line);
 }
-.ratings-home .lens-mark::before,
-.ratings-home .lens-mark::after {
-  border-color: currentColor;
-}
 .ratings-home .desktop-nav {
   margin-left: auto;
 }
@@ -26,7 +22,7 @@
 .ratings-home nav a:hover {
   background: #ebefeb;
 }
-.ratings-home nav .selected {
+.ratings-home nav a.selected {
   background: var(--brand-ink);
   color: white;
 }
@@ -104,27 +100,47 @@
   display: flex;
   align-items: end;
   padding: clamp(1.5rem, 3vw, 3rem);
-  background: #492213;
+  background: radial-gradient(ellipse at 70% 22%, #acdcca, #568b79 59%, #284f43);
   color: white;
   text-decoration: none;
 }
-.record-cover picture,
-.record-cover img,
-.record-cover::after {
+.record-robot {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: 3% 6% 23% 22%;
   z-index: -1;
 }
-.record-cover img {
-  object-fit: cover;
-  object-position: 65% center;
-  filter: sepia(0.83) saturate(2.5) hue-rotate(332deg);
+.record-robot img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.robot-blink {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .robot-blink {
+    animation: robot-double-blink 1.8s step-end;
+  }
+}
+@keyframes robot-double-blink {
+  0%,
+  46%,
+  64%,
+  100% {
+    opacity: 0;
+  }
+  40%,
+  58% {
+    opacity: 1;
+  }
 }
 .record-cover::after {
   content: '';
-  background: linear-gradient(0deg, #341006dd, transparent 58%);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #142e27e8, transparent 46%);
 }
 .record-icon {
   position: absolute;
@@ -166,6 +182,15 @@
   --accent: #13674f;
   --line: var(--brand-border);
 }
+.ratings-home .rating-row a {
+  text-decoration: none;
+}
+.ratings-home .rating-row a:hover {
+  color: var(--brand-accent);
+}
+.ratings-home .rating-reasons a:hover {
+  background: #dcebe1;
+}
 .ratings-home .rating-reasons a {
   background: #edf3ef;
 }
@@ -175,6 +200,9 @@
   }
   .record-cover {
     min-height: 10rem;
+  }
+  .record-robot {
+    inset: 4% 5% 10% 55%;
   }
   .ratings-overview {
     gap: 6px;

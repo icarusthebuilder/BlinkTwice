@@ -27,6 +27,7 @@ export interface RatingHorizon {
   settlement: { result: WindowResult; score: HorizonScore; claimantCount: number } | null
 }
 export interface RatingDetail {
+  token?: RatingSummary['token']
   mode: Mode
   id: string
   coverageRule: string

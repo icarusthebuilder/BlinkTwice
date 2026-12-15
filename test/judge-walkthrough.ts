@@ -6,10 +6,11 @@ import { join } from 'node:path'
 import type { Page } from 'playwright-core'
 import type { Scorecard } from '../apps/web/app/api/scorecard'
 import { percent } from '../apps/web/app/theme/format'
+import { formatLoss } from '../apps/web/app/features/track-record/format-loss'
 
 export async function auditOrchid(page: Page): Promise<void> {
   assert.equal(await page.getByText('24h · collapse').count(), 0)
-  await page.getByText('holder concentration · 0.22', { exact: true }).click()
+  await page.getByText('Share held by the top ten holders · 22%', { exact: true }).click()
   await page.getByText('holders.distribution_percentage.top_10', { exact: true }).waitFor()
   await page
     .locator('details[open]')
@@ -52,19 +53,36 @@ export async function auditScorecard(page: Page, origin: string): Promise<void> 
   await page.getByRole('button', { name: 'Retry' }).click()
   const expected: Scorecard = await (await retry).json()
   assert.equal(expected.horizons.length, 2)
-  for (const row of expected.horizons) {
-    const card = page
-      .getByRole('article')
-      .filter({ has: page.getByRole('heading', { name: row.horizon + ' hours' }) })
-    await card.getByText(row.meanBrier!.toFixed(3), { exact: true }).waitFor()
-    const metrics = await card.locator('dd').allInnerTexts()
-    assert.deepEqual(metrics.map((metric) => metric.trim()), [
-      [row.scored, row.unresolved, row.pending].join(' / '),
-      percent(row.agentAccuracy!) + ' (' + row.agentCorrect + '/' + row.matched + ')',
-      percent(row.benchmarkAccuracy!) + ' (' + row.benchmarkCorrect + '/' + row.matched + ')',
-      [row.wins, row.losses, row.ties].join(' / '),
-      String(row.missingBenchmark),
-    ])
+  const table = page.getByRole('table', { name: 'Benchmark comparison' })
+  for (const [index, row] of expected.horizons.entries()) {
+    const card = page.getByRole('region', { name: row.horizon + ' hours' })
+    await card.getByText(formatLoss(row.meanBrier), { exact: true }).waitFor()
+    await card.getByText(row.scored + ' of ' + row.total).waitFor()
+    await card.getByText(row.pending + ' pending · ' + row.unresolved + ' unresolved').waitFor()
+    const cell = (label: string) =>
+      table
+        .getByRole('row', { name: new RegExp('^' + label) })
+        .getByRole('cell')
+        .nth(index)
+    for (const [label, rate, correct] of [
+      ['Receipts accuracy', row.agentAccuracy, row.agentCorrect],
+      ['GT accuracy', row.benchmarkAccuracy, row.benchmarkCorrect],
+    ] as const) {
+      assert.equal(
+        (await cell(label).innerText()).replace(/\s+/g, ' ').trim(),
+        rate === null
+          ? 'Unavailable'
+          : percent(rate) + ' ' + correct + '/' + row.matched + ' correct',
+      )
+    }
+    for (const [label, count] of [
+      ['Matched receipts', row.matched],
+      ['Receipts wins', row.wins],
+      ['GT wins', row.losses],
+      ['Ties', row.ties],
+      ['Scored without GT', row.missingBenchmark],
+    ] as const)
+      assert.equal(await cell(label).innerText(), String(count))
   }
   assert.equal(
     await page.getByRole('link', { name: /calibration bins/ }).getAttribute('href'),

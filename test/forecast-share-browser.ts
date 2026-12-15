@@ -34,8 +34,9 @@ export async function auditForecastShare(page: Page, origin: string): Promise<vo
     try {
       await recipient.goto(lines[2])
       await recipient.getByRole('heading', { name: 'Collapse forecast' }).waitFor()
-      await recipient.getByText(detail.receipt.mint, { exact: true }).first().waitFor()
       if (focus) await recipient.locator(focus + ':focus').waitFor()
+      await recipient.getByText('Receipt hash and transaction', { exact: true }).click()
+      await recipient.getByText(detail.receipt.mint, { exact: true }).first().waitFor()
     } finally {
       await recipient.close()
     }
